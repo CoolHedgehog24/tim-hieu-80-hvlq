@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kỷ yếu bách khoa: 80 Năm truyền thống Học viện Lục quân</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'army-green': '#2C4C3B',
+                        'army-light': '#4A7c59',
+                        'army-gold': '#d4af37',
+                        'army-red': '#C8102E',
+                        'paper-light': '#fcfbf9',
+                        'paper-dark': '#f4f1ea',
+                        'ink-black': '#2c2c2c'
+                    },
+                    fontFamily: {
+                        'serif': ['Merriweather', 'serif'],
+                        'sans': ['Open Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #e5e3db; }
+        .dictionary-entry { border-bottom: 2px solid #e0ddd3; padding-bottom: 3rem; margin-bottom: 3rem; }
+        .dictionary-entry:last-child { border-bottom: none; }
+        
+        /* Drop cap styling */
+        .drop-cap::first-letter {
+            font-size: 3.5rem;
+            font-weight: bold;
+            float: left;
+            margin-right: 0.5rem;
+            line-height: 1;
+            color: #C8102E;
+            font-family: 'Merriweather', serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f4f1ea; }
+        ::-webkit-scrollbar-thumb { background: #4A7c59; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2C4C3B; }
+
+        .sidebar-link { transition: all 0.2s; border-left: 4px solid transparent; }
+        .sidebar-link:hover { background-color: #e8e5db; border-left-color: #d4af37; }
+        .sidebar-link.active { background-color: #e8e5db; border-left-color: #C8102E; font-weight: bold; color: #C8102E; }
+
+        html { scroll-behavior: smooth; }
+
+        /* Table styling */
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; margin-bottom: 2rem; font-family: 'Open Sans', sans-serif; font-size: 0.9rem; }
+        th, td { border: 1px solid #d1cdbf; padding: 0.75rem; text-align: left; }
+        th { background-color: #eae7db; color: #2C4C3B; font-weight: bold; position: sticky; top: 0; }
+        tr:nth-child(even) { background-color: #f9f8f4; }
+        
+        .portrait-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; margin-top: 1rem; margin-bottom: 2rem; }
+        .portrait-card { background: white; padding: 0.5rem; border: 1px solid #d1cdbf; box-shadow: 0 2px 4px rgba(0,0,0,0.05); text-align: center; border-bottom: 3px solid #d4af37; transition: transform 0.2s;}
+        .portrait-card:hover { transform: translateY(-3px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .portrait-card img { width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; border: 1px solid #eee; margin-bottom: 0.5rem; filter: grayscale(10%) sepia(5%); }
+        .portrait-name { font-weight: bold; font-size: 0.85rem; color: #2C4C3B; }
+        .portrait-date { font-size: 0.75rem; color: #666; }
+    </style>
+</head>
+<body class="text-ink-black font-serif flex h-screen overflow-hidden">
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden bg-army-green text-white p-4 flex justify-between items-center fixed w-full top-0 z-50 shadow-md">
+        <div class="font-bold text-lg flex items-center"><i class="fas fa-book-open text-army-gold mr-2"></i> Kỷ Yếu HVLQ</div>
+        <button id="mobile-menu-btn" class="text-2xl focus:outline-none"><i class="fas fa-bars"></i></button>
+    </header>
+
+    <!-- Sidebar / Mục lục -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 transform -translate-x-full lg:translate-x-0 lg:relative lg:flex lg:w-80 flex-col bg-paper-dark border-r border-gray-300 z-40 transition-transform duration-300 ease-in-out pt-16 lg:pt-0 shadow-lg">
+        <div class="p-6 bg-army-green text-white shadow-md z-10 hidden lg:block relative overflow-hidden">
+            <div class="absolute -right-4 -top-4 opacity-10 text-9xl"><i class="fas fa-star"></i></div>
+            <div class="flex justify-center mb-4 relative z-10">
+                <i class="fas fa-book-open text-4xl text-army-gold"></i>
+            </div>
+            <h2 class="text-xl font-serif font-bold text-center uppercase tracking-widest text-army-gold relative z-10">Kỷ Yếu Bách Khoa</h2>
+            <p class="text-center text-xs mt-2 opacity-90 relative z-10">80 năm truyền thống<br>Học viện Lục quân<br>(1946 - 2026)</p>
+        </div>
+        
+        <!-- Search Bar -->
+        <div class="px-6 py-4 border-b border-gray-300 bg-paper-dark">
+            <div class="relative">
+                <input type="text" id="search-input" placeholder="Tìm kiếm từ khóa..." class="w-full bg-white border border-gray-300 rounded-md py-2 pl-10 pr-4 text-sm font-sans focus:outline-none focus:ring-2 focus:ring-army-green focus:border-transparent placeholder-gray-400 text-ink-black shadow-inner">
+                <i class="fas fa-search absolute left-3 top-2.5 text-gray-400"></i>
+            </div>
+            <div id="search-controls" class="flex justify-between items-center mt-2 hidden">
+                <p id="search-status" class="text-xs text-army-green font-sans font-semibold"></p>
+                <div class="flex space-x-2">
+                    <button id="search-prev" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-2 py-1 rounded shadow-sm text-xs transition disabled:opacity-50 disabled:cursor-not-allowed" title="Kết quả trước"><i class="fas fa-arrow-up"></i></button>
+                    <button id="search-next" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-2 py-1 rounded shadow-sm text-xs transition disabled:opacity-50 disabled:cursor-not-allowed" title="Kết quả tiếp"><i class="fas fa-arrow-down"></i></button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flex-grow overflow-y-auto py-4">
+            <h3 class="px-6 text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 font-sans">Mục Lục Tra Cứu</h3>
+            <nav class="flex flex-col space-y-1 font-serif text-sm">
+                <a href="#cau-1" class="sidebar-link px-6 py-3 text-ink-black flex items-start active">
+                    <span class="mr-3 text-army-red font-bold">1.</span>
+                    <span>Lịch sử hình thành & Lãnh đạo qua các thời kỳ</span>
+                </a>
+                <a href="#cau-2" class="sidebar-link px-6 py-3 text-ink-black flex items-start">
+                    <span class="mr-3 text-army-red font-bold">2.</span>
+                    <span>Bốn lần Bác Hồ về thăm Học viện</span>
+                </a>
+                <a href="#cau-3" class="sidebar-link px-6 py-3 text-ink-black flex items-start">
+                    <span class="mr-3 text-army-red font-bold">3.</span>
+                    <span>Các lần đổi tên và thay đổi địa điểm</span>
+                </a>
+                <a href="#cau-4" class="sidebar-link px-6 py-3 text-ink-black flex items-start">
+                    <span class="mr-3 text-army-red font-bold">4.</span>
+                    <span>Chức danh khoa học, Nhà giáo & Phần thưởng</span>
+                </a>
+                <a href="#cau-5" class="sidebar-link px-6 py-3 text-ink-black flex items-start">
+                    <span class="mr-3 text-army-red font-bold">5.</span>
+                    <span>Cảm tưởng, vinh dự và trách nhiệm</span>
+                </a>
+            </nav>
+        </div>
+        
+        <!-- Nút mở mã QR -->
+        <div class="px-6 py-4 border-t border-gray-300 bg-paper-dark">
+            <button onclick="openQRModal()" class="w-full flex items-center justify-center space-x-2 bg-army-gold text-white font-bold py-2 px-4 rounded shadow hover:bg-yellow-600 transition font-sans">
+                <i class="fas fa-qrcode text-lg"></i>
+                <span>Mã QR truy cập</span>
+            </button>
+        </div>
+
+        <div class="p-4 border-t border-gray-300 text-xs text-center font-sans text-gray-500">
+            Tài liệu số hóa nội bộ <br> © 2026 HVLQ
+        </div>
+    </aside>
+
+    <!-- Overlay for mobile -->
+    <div id="mobile-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-30 hidden lg:hidden"></div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="flex-grow overflow-y-auto bg-paper-light pt-16 lg:pt-0 relative">
+        <div class="max-w-4xl mx-auto px-6 py-10 sm:px-12 sm:py-16">
+            
+            <!-- Tiêu đề chính -->
+            <div class="text-center mb-16 border-b-4 border-army-red pb-8">
+                <h4 class="text-army-gold font-bold tracking-widest uppercase mb-4 font-sans text-sm flex justify-center items-center">
+                    <i class="fas fa-star text-xs mr-2"></i> Tài Liệu Toàn Tập <i class="fas fa-star text-xs ml-2"></i>
+                </h4>
+                <h1 class="text-3xl sm:text-5xl font-bold text-army-green uppercase leading-tight mb-4 text-shadow-sm">
+                    Cuộc Thi Tìm Hiểu<br>80 Năm Truyền Thống<br>Học viện Lục quân
+                </h1>
+                <p class="text-gray-600 font-sans italic">(Tìm hiểu truyền thống Học viện Lục quân - 80 năm xây dựng, phát triển)</p>
+            </div>
+
+            <!-- CÂU 1 -->
+            <article id="cau-1" class="dictionary-entry">
+                <h2 class="text-2xl font-bold text-army-red mb-6 uppercase flex items-center">
+                    <span class="bg-army-red text-white w-10 h-10 flex items-center justify-center rounded-full mr-4 text-lg shadow-inner">1</span>
+                    Câu 1: Lịch sử hình thành và Lãnh đạo qua các thời kỳ
+                </h2>
+                
+                <div class="bg-paper-dark p-6 rounded-lg mb-8 italic border-l-4 border-army-gold text-gray-700 shadow-sm relative">
+                    <i class="fas fa-question-circle absolute -top-3 -left-3 text-2xl text-army-gold bg-paper-dark rounded-full"></i>
+                    <strong>Hỏi:</strong> Học viện Lục quân được thành lập ngày, tháng năm nào? Ở đâu? Quá trình hình thành, phát triển của Học viện 80 năm qua? Giám đốc (viện trưởng), Chính ủy (Chính trị ủy viên, Phó Giám đốc về Chính trị) Học viện qua các thời kỳ?
+                </div>
+
+                <h3 class="text-xl font-bold text-army-green mb-4 mt-8 flex items-center">
+                    1. Ngày, tháng, năm thành lập
+                </h3>
+                <p class="drop-cap text-lg leading-relaxed mb-6 text-justify">
+                    Ngày 07 tháng 7 năm 1946, tại Tông, thị xã Sơn Tây (nay thuộc thành phố Hà Nội), theo Chỉ thị của Chủ tịch Hồ Chí Minh và Quân ủy Trung ương, Lớp Huấn luyện Bổ túc quân sự trung cấp đầu tiên được khai giảng; đồng chí Hoàng Văn Thái, Tổng Tham mưu trưởng đến dự và giao nhiệm vụ cho lớp học. Lớp gồm 60 học viên là cán bộ quân sự và chính trị từ trung đội đến trung đoàn, biên chế thành hai trung đội, do các đồng chí Hán Ninh và Hoàng Kiện làm Trung đội trưởng. Đây chính là mốc son lịch sử, được xác định là ngày thành lập Học viện Lục quân ngày nay. Sự kiện này đánh dấu bước khởi đầu cho quá trình đào tạo đội ngũ cán bộ quân sự có trình độ, góp phần quyết định vào sự trưởng thành và chiến thắng của Quân đội nhân dân Việt Nam.
+                </p>
+
+                <figure class="my-8 text-center">
+                    <img src="images/tap-the-khoa-1.jpg" alt="Cán bộ, giáo viên, học viên Lớp Huấn luyện bổ túc quân sự đầu tiên" class="w-full max-w-3xl mx-auto rounded shadow-lg border border-gray-300 p-2 bg-white object-cover min-h-[200px]" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'300\'><rect width=\'100%\' height=\'100%\' fill=\'%23e5e3db\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'20\' text-anchor=\'middle\' fill=\'%23999\'>[Chưa tải được ảnh: images/tap-the-khoa-1.jpg]</text></svg>'">
+                    <figcaption class="mt-3 text-sm text-gray-600 font-sans italic"> Cán bộ, giáo viên, học viên Lớp Huấn luyện bổ túc quân sự đầu tiên (Khóa 1) của Quân đội ta (Ảnh phục hồi)</figcaption>
+                </figure>
+
+                <h3 class="text-xl font-bold text-army-green mb-6 mt-10 flex items-center">
+                    <i class="fas fa-route text-army-gold mr-3"></i>2. Quá trình hình thành, phát triển
+                </h3>
+                
+                <div class="border-l-2 border-dashed border-army-gold ml-3 pl-6 md:ml-4 md:pl-8 space-y-8">
+                    <!-- Giai đoạn 1 -->
+                    <div class="relative">
+                        <div class="absolute -left-[35px] md:-left-[45px] top-0 bg-army-green text-white w-8 h-8 rounded-full flex items-center justify-center border-4 border-paper-light shadow"><i class="fas fa-hourglass-start text-xs"></i></div>
+                        <h4 class="font-bold text-lg text-army-red mb-2">Giai đoạn 1946 - 1954</h4>
+                        <p class="mb-4 text-justify leading-relaxed">
+                            Ngay sau Cách mạng Tháng Tám năm 1945, trước yêu cầu cấp bách của cuộc kháng chiến chống thực dân Pháp xâm lược, việc xây dựng đội ngũ cán bộ quân sự có trình độ chỉ huy, tham mưu trở thành nhiệm vụ sống còn. Trong bối cảnh đó, tiền thân của Học viện Lục quân được thành lập từ năm 1946, với các tên gọi khác nhau như Lớp Bổ túc cán bộ quân sự trung cấp, Trường Bổ túc cán bộ quân sự trung cấp, Trường Bổ túc quân chính.
+                        </p>
+                        <p class="mb-4 text-justify leading-relaxed">
+                            Dù phải hoạt động trong điều kiện thiếu thốn về cơ sở vật chất, trang bị, thường xuyên cơ động, sơ tán, đội ngũ cán bộ, giảng viên của nhà trường vẫn kiên trì bám lớp, bám trường, tổ chức đào tạo theo phương châm “học đi đôi với hành, lý luận gắn liền thực tiễn chiến đấu”. Trong giai đoạn này, nhà trường đã đào tạo hàng nghìn cán bộ chỉ huy, tham mưu trung cấp cho các đơn vị chủ lực và lực lượng vũ trang địa phương.
+                        </p>
+                        <p class="mb-4 text-justify leading-relaxed">
+                            Tuy thời gian ngắn, nội dung học vừa mới lại vừa nhiều, cộng với cái nắng như thiêu như đốt của những ngày hè trên đồi đá ong của Sơn Tây, ăn uống thiếu thốn, kham khổ nhưng từ cán bộ, giáo viên đến học viên đều hăng say miệt mài học tập, rèn luyện. Mọi người đều thuộc lòng và tự giác thực hiện 8 điều tâm niệm:
+                        </p>
+                       
+                        <div class="bg-white border border-[#d1cdbf] p-6 shadow-sm rounded-lg text-center mb-6 relative overflow-hidden">
+                            <i class="fas fa-clipboard-list absolute -right-4 -bottom-4 text-8xl text-gray-100"></i>
+                            <ul class="grid grid-cols-1 md:grid-cols-2 gap-y-3 gap-x-12 font-bold text-army-green text-lg text-left relative z-10 font-sans max-w-4xl mx-auto">
+                                <li><i class="fas fa-check-circle text-army-gold mr-3"></i>Nghiêm giữ kỷ luật</li>
+                                <li><i class="fas fa-check-circle text-army-gold mr-3"></i>Phục tùng kỷ luật</li>
+                                <li><i class="fas fa-check-circle text-army-gold mr-3"></i>Tôn trọng thời giờ</li>
+                                <li><i class="fas fa-check-circle text-army-gold mr-3"></i>Làm tròn chức vụ</li>
+                                <li><i class="fas fa-check-circle text-army-gold mr-3"></i>Ái hộ nhân dân</li>
+                                <li><i class="fas fa-check-circle text-army-gold mr-3"></i>Kiên quyết hy sinh</li>
+                                <li><i class="fas fa-check-circle text-army-gold mr-3"></i>Đánh đuổi thực dân</li>
+                                <li><i class="fas fa-check-circle text-army-gold mr-3"></i>Cách mạng thành công</li>
+                            </ul>
+                        </div>
+
+                        <p class="mb-6 text-justify leading-relaxed">
+                            Những điều tâm niệm trên còn được in vào mặt sau của Giấy chứng nhận cho học viên đã theo học Lớp Huấn luyện bổ túc quân sự khóa 1.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
+                            <figure class="text-center">
+                                <img src="images/giay-chung-nhan-truoc.png" alt="Giấy chứng nhận mặt trước" class="w-full rounded shadow border border-gray-300 bg-white p-2 min-h-[150px]" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23e5e3db\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'14\' text-anchor=\'middle\' fill=\'%23999\'>[images/giay-chung-nhan-truoc.png]</text></svg>'">
+                                <figcaption class="mt-2 text-sm text-gray-600 font-sans italic">Giấy chứng nhận hoàn thành chương trình (mặt trước)</figcaption>
+                            </figure>
+                            <figure class="text-center">
+                                <img src="images/giay-chung-nhan-sau.png" alt="Giấy chứng nhận mặt sau" class="w-full rounded shadow border border-gray-300 bg-white p-2 min-h-[150px]" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23e5e3db\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'14\' text-anchor=\'middle\' fill=\'%23999\'>[images/giay-chung-nhan-sau.png]</text></svg>'">
+                                <figcaption class="mt-2 text-sm text-gray-600 font-sans italic">Mặt sau: 8 điều tâm niệm</figcaption>
+                            </figure>
+                        </div>
+
+                        <p class="text-justify leading-relaxed">
+                            Nhiều học viên trưởng thành từ mái trường này đã trực tiếp tham gia chỉ huy, tham mưu trong các chiến dịch lớn như Biên Giới (1950), Trung Du (1951), Hòa Bình (1951 – 1952), đặc biệt là Chiến dịch Điện Biên Phủ năm 1954 - đỉnh cao của cuộc kháng chiến chống thực dân Pháp. Có thể khẳng định, giai đoạn này đã đặt nền móng vững chắc cho truyền thống “trung thành – sáng tạo – vượt khó – quyết thắng” của Học viện Lục quân.
+                        </p>
+                    </div>
+
+                    <!-- Giai đoạn 2 -->
+                    <div class="relative">
+                        <div class="absolute -left-[35px] md:-left-[45px] top-0 bg-army-green text-white w-8 h-8 rounded-full flex items-center justify-center border-4 border-paper-light shadow"><i class="fas fa-hourglass-half text-xs"></i></div>
+                        <h4 class="font-bold text-lg text-army-red mb-2">Giai đoạn 1955 - 1964</h4>
+                        <p class="mb-4 text-justify leading-relaxed">
+                            Sau Hiệp định Giơ-ne-vơ năm 1954, miền Bắc hoàn toàn giải phóng, bước vào thời kỳ hòa bình, xây dựng chủ nghĩa xã hội và trở thành hậu phương lớn cho sự nghiệp đấu tranh giải phóng miền Nam. Trước yêu cầu mới, nhà trường được kiện toàn về tổ chức, biên chế, từng bước ổn định địa điểm, nâng cao chất lượng đào tạo.
+                        </p>
+                        <p class="mb-4 text-justify leading-relaxed">
+                            Trong giai đoạn này, nhà trường tập trung đào tạo cán bộ chỉ huy – tham mưu trung, cao cấp, đáp ứng yêu cầu xây dựng Quân đội nhân dân Việt Nam chính quy, từng bước hiện đại. Nội dung chương trình đào tạo được điều chỉnh theo hướng hệ thống hóa lý luận quân sự, tổng kết kinh nghiệm kháng chiến chống Pháp, đồng thời nghiên cứu bước đầu về chiến tranh hiện đại.
+                        </p>
+                        <p class="text-justify leading-relaxed">
+                            Đội ngũ giảng viên được bổ sung, nhiều cán bộ giàu kinh nghiệm chiến đấu được điều động tham gia giảng dạy; phương pháp đào tạo từng bước được chuẩn hóa. Đây là giai đoạn quan trọng, tạo tiền đề về tổ chức, chương trình, đội ngũ cho sự phát triển mạnh mẽ của nhà trường trong những năm kháng chiến chống Mỹ sau này.
+                        </p>
+                    </div>
+
+                    <!-- Giai đoạn 3 -->
+                    <div class="relative">
+                        <div class="absolute -left-[35px] md:-left-[45px] top-0 bg-army-green text-white w-8 h-8 rounded-full flex items-center justify-center border-4 border-paper-light shadow"><i class="fas fa-shield-alt text-xs"></i></div>
+                        <h4 class="font-bold text-lg text-army-red mb-2">Giai đoạn 1965 - 1975</h4>
+                        <p class="mb-4 text-justify leading-relaxed">
+                            Khi đế quốc Mỹ leo thang chiến tranh xâm lược Việt Nam, yêu cầu đào tạo cán bộ quân sự có trình độ chỉ huy, tham mưu ngày càng cao, đáp ứng chiến tranh quy mô lớn, ác liệt và lâu dài. Trong hoàn cảnh đó, Học viện (với các hình thức tổ chức và tên gọi phù hợp từng thời kỳ) đã trở thành cái nôi đào tạo cán bộ quân sự nòng cốt cho các chiến trường.
+                        </p>
+                        <p class="mb-4 text-justify leading-relaxed">
+                            Nhà trường tổ chức nhiều khóa đào tạo cấp tốc, vừa huấn luyện, vừa bổ sung kiến thức chiến thuật, chiến dịch, kịp thời đưa cán bộ vào chiến trường miền Nam, Lào, Campuchia. Theo các tài liệu lịch sử, hàng vạn cán bộ chỉ huy, tham mưu đã được đào tạo, bồi dưỡng trong giai đoạn này.
+                        </p>
+                        <p class="text-justify leading-relaxed">
+                            Nhiều học viên tốt nghiệp từ Học viện đã trực tiếp tham gia chỉ huy, tham mưu trong các chiến dịch lớn và quyết định như Đường 9 - Nam Lào (1971), Tây Nguyên (1975), Huế - Đà Nẵng (1975) và đặc biệt là Chiến dịch Hồ Chí Minh lịch sử, góp phần làm nên Đại thắng mùa Xuân năm 1975, giải phóng hoàn toàn miền Nam, thống nhất đất nước. Thực tiễn chiến tranh đã khẳng định vai trò đặc biệt quan trọng của Học viện Lục quân trong việc đào tạo nguồn cán bộ cho thắng lợi của cuộc kháng chiến chống Mỹ, cứu nước.
+                        </p>
+                    </div>
+
+                    <!-- Giai đoạn 4 -->
+                    <div class="relative">
+                        <div class="absolute -left-[35px] md:-left-[45px] top-0 bg-army-red text-white w-8 h-8 rounded-full flex items-center justify-center border-4 border-paper-light shadow"><i class="fas fa-flag-checkered text-xs"></i></div>
+                        <h4 class="font-bold text-lg text-army-red mb-2">Giai đoạn từ năm 1975 đến nay</h4>
+                        <p class="mb-4 text-justify leading-relaxed">
+                            Sau năm 1975, đất nước thống nhất, nhiệm vụ xây dựng và bảo vệ Tổ quốc đặt ra yêu cầu mới đối với công tác đào tạo cán bộ quân sự. Từ năm 1981, nhà trường chính thức mang tên Học viện Lục quân, đánh dấu bước phát triển mới về vị thế và chức năng.
+                        </p>
+                        <p class="mb-4 text-justify leading-relaxed">
+                            Trong giai đoạn này, Học viện tập trung đào tạo cán bộ chỉ huy, tham mưu cấp chiến thuật, chiến dịch; đồng thời đẩy mạnh nghiên cứu khoa học quân sự, tổng kết thực tiễn chiến tranh, phát triển nghệ thuật quân sự Việt Nam. Học viện đã mở rộng đào tạo sau đại học, với hàng nghìn học viên cao học, nghiên cứu sinh bảo vệ thành công luận văn thạc sĩ, luận án tiến sĩ trong lĩnh vực khoa học quân sự.
+                        </p>
+                        <p class="mb-4 text-justify leading-relaxed">
+                            Từ năm 1975 đến năm 1986, Học viện đảm nhiệm nhiệm vụ đào tạo cán bộ chỉ huy - tham mưu cho toàn quân làm nhiệm vụ bảo vệ biên giới Tây Nam, biên giới phía Bắc và giúp nước bạn Lào, Campuchia. Đây cũng là thời kỳ Học viện mở rộng các Hệ Đào tạo, từng bước chuẩn hóa nội dung, đưa tổng số học viên tốt nghiệp lên hàng chục nghìn người chỉ trong hơn một thập kỷ. Nhiều cán bộ được đào tạo tại Học viện đã giữ cương vị chỉ huy trọng yếu ở các đơn vị chiến đấu, góp phần bảo vệ vững chắc chủ quyền lãnh thổ và làm tròn nghĩa vụ quốc tế cao cả.
+                        </p>
+                        <p class="mb-4 text-justify leading-relaxed">
+                            Từ năm 1986 đến năm 2000, trong bối cảnh đất nước bước vào thời kỳ đổi mới, Học viện chủ động chuyển hướng sang đào tạo chính quy, khoa học và bài bản, đồng thời đẩy mạnh nghiên cứu khoa học quân sự. Trong giai đoạn này, Học viện đã thực hiện hàng trăm đề tài nghiên cứu cấp Bộ Quốc phòng, nhiều kết quả nghiên cứu được đưa vào huấn luyện và xây dựng văn kiện tác chiến. Quy mô đào tạo thường xuyên duy trì ở mức hàng nghìn học viên mỗi năm, đáp ứng yêu cầu phát triển của quân đội.
+                        </p>
+                        <p class="mb-4 text-justify leading-relaxed">
+                            Từ năm 2000 đến nay, Học viện đẩy mạnh hiện đại hóa và hội nhập quốc tế; phát triển chương trình đào tạo theo hướng tinh gọn, chuẩn hóa và tiếp cận mô hình giáo dục quân sự các nước tiên tiến. Đội ngũ giảng viên có bước phát triển mạnh, với trên 70% đạt trình độ sau đại học; hệ thống giảng đường, thao trường, trung tâm mô phỏng, nghiên cứu và phòng học thông minh được đầu tư đồng bộ; quy mô đào tạo tiếp tục mở rộng. Đây là thời kỳ Học viện khẳng định rõ hơn vai trò là trung tâm đào tạo chỉ huy - tham mưu cấp chiến thuật - chiến dịch hàng đầu của Quân đội nhân dân Việt Nam. Không chỉ đào tạo cán bộ của Quân đội ta, Học viện còn đào tạo, bồi dưỡng hàng nghìn cán bộ trung, cao cấp cho Quân đội hai nước Lào và Campuchia anh em, cử nhiều cán bộ, giảng viên có kinh nghiệm giúp bạn đào tạo cán bộ và xây dựng hệ thống nhà trường, góp phần xứng đáng vào thực hiện nhiệm vụ quốc tế của Đảng.
+                        </p>
+                        <p class="mb-4 text-justify leading-relaxed">
+                            Bước vào giai đoạn phát triển mới, Học viện xác định tiếp tục xây dựng nhà trường chính quy, mẫu mực, thông minh, hiện đại; tăng cường chuyển đổi số; nâng cao chất lượng nghiên cứu khoa học; xây dựng đội ngũ giảng viên có bản lĩnh, kinh nghiệm và tư duy hiện đại, bảo đảm năng lực đào tạo cán bộ cho chiến tranh công nghệ cao. Học viện cũng chủ động mở rộng hợp tác quốc tế, tiếp cận các phương pháp đào tạo tiên tiến, đáp ứng yêu cầu xây dựng Quân đội nhân dân Việt Nam cách mạng, chính quy, tinh nhuệ, hiện đại.
+                        </p>
+                        <div class="bg-gray-100 p-4 rounded-lg border-l-4 border-army-green mb-4 font-sans text-sm">
+                            <strong><i class="fas fa-chart-line text-army-gold mr-2"></i>Thống kê nổi bật:</strong> Từ hơn 400 cán bộ được huấn luyện trong các lớp bổ túc giai đoạn 1946 - 1948; 3.778 cán bộ trong 15 khóa đào tạo giai đoạn kháng chiến chống Pháp; hơn 15.000 cán bộ trung, cao cấp trong 20 năm chống Mỹ; gần 39.000 cán bộ chỉ huy - tham mưu sau 1975; đến hơn 60.000 lượt cán bộ qua gần 600 khóa đào tạo từ khi đổi tên là Học viện Lục quân. Trên lĩnh vực sau đại học, hơn 430 nghiên cứu sinh, hơn 1.600 học viên cao học, cùng hàng nghìn cán bộ của Quân đội nhân dân Lào và Quân đội Hoàng gia Campuchia được đào tạo, bồi dưỡng đã khẳng định uy tín và vị thế quốc tế của Học viện. Với 05 Giáo sư, 106 Phó Giáo sư, 02 Nhà giáo Nhân dân và 22 Nhà giáo Ưu tú là minh chứng cho sự trưởng thành vững chắc về trình độ của giảng viên, cán bộ quản lý giáo dục của Học viện.
+                        </div>
+                        <p class="mb-4 text-justify leading-relaxed">
+                            Công tác nghiên cứu khoa học cũng có sự phát triển sâu rộng, với hàng trăm đề tài cấp Bộ Quốc phòng và cấp ngành đạt loại Xuất sắc; hàng nghìn giáo trình, tài liệu được biên soạn và chuẩn hóa, tạo nền tảng cho phát triển học thuật lâu dài. Các hoạt động dân vận, kết nghĩa, tham gia giúp đỡ địa phương, phòng chống thiên tai - dịch bệnh đã khẳng định hình ảnh Học viện không chỉ là trung tâm đào tạo, mà còn là điểm tựa tin cậy của nhân dân nơi đơn vị đóng quân.
+                        </p>
+                        <p class="mb-4 text-justify leading-relaxed">
+                            Với những thành tích to lớn và toàn diện, 80 năm qua, Học viện Lục quân vinh dự được tặng nhiều danh hiệu, phần thưởng cao quý, tiêu biểu là: Danh hiệu “Anh hùng Lực lượng vũ trang nhân dân” (2001); 01 Huân chương Sao vàng (2011); 01 Huân chương Hồ Chí Minh (1985); 02 Huân chương Quân công hạng Nhất (1976, 1984); 01 Huân chương Quân công hạng Nhì (1983); 01 Huân chương Quân công hạng Ba (2016); 01 Huân chương Bảo vệ Tổ quốc hạng Nhất (2021); 02 Huân chương Chiến công hạng Nhất (1959, 1962); 01 Huân chương Ít-Xa-La (Tự do) hạng Nhất (1977); 01 Huân chương Ít-Xa-La (Tự do) hạng Nhì; 01 Huân chương Chiến thắng (2016) do Nhà nước Cộng hòa Dân chủ Nhân dân Lào trao tặng; 01 Huân chương Hữu nghị hạng Mô-Ha-Sê-Na do Quốc vương Campuchia trao tặng; 04 Huân chương Hữu nghị hạng THAPPAKDINH (2010, 2015, 2016, 2018) do Thủ tướng Vương quốc Campuchia trao tặng; 01 Cờ thi đua của Chính phủ (2014); 04 lần được Chủ tịch Hồ Chí Minh đến thăm (lần 1: tháng 10/1946; lần 2: tháng 8/1947; lần 3: tháng 7/1949; lần 4: tháng 3/1953); được Đảng bộ, chính quyền, nhân dân các dân tộc tỉnh Lâm Đồng tặng bức trướng với nội dung: “Đoàn kết sắt son, nghĩa tình trọn vẹn” (1986). Đặc biệt, từ năm 2020 đến 2025, Học viện Lục quân vinh dự 06 năm liên tục được Quân ủy Trung ương, Bộ Quốc phòng tặng Cờ thi đua “Đơn vị xuất sắc trong phong trào thi đua Quyết thắng” của toàn quân; tại Đại hội Thi đua Quyết thắng toàn quân lần thứ XI (năm 2025) được tặng Cờ “Đơn vị xuất sắc tiêu biểu trong phong trào thi đua Quyết thắng toàn quân giai đoạn 2020 - 2025”.
+                        </p>
+                        <p class="text-justify leading-relaxed">
+                            Hiện nay, Học viện đào tạo với quy mô học viên ngày càng tăng với nhiều đối tượng gồm: đào tạo theo chức vụ; đào tạo ngắn hạn; đào tạo thạc sỹ, tiến sỹ quân sự; đào tạo Cao cấp lý luận chính trị; đào tạo cán bộ cho Quân đội hai nước bạn Lào, Campuchia. Với quy mô đào tạo ngày càng cao, lưu lượng học viên nhiều, Học viện đang tập trung cho xây dựng theo hướng thông minh, hiện đại; đổi mới nội dung, yêu cầu đào tạo đáp ứng yêu cầu của Nghị quyết số 71-NQ/TW ngày 22/8/2025 của Bộ Chính trị về đột phá phát triển giáo dục và đào tạo. Dưới ánh sáng Nghị quyết Đại hội XIV của Đảng, Đại hội Đảng bộ Quân đội lần thứ XII, Đại hội đại biểu Đảng bộ Học viện lần thứ XIV, nhiệm kỳ 2025 - 2030; kế thừa và phát huy truyền thống tốt đẹp 80 năm xây dựng, phát triển; sự lãnh đạo, chỉ đạo đúng đắn của Đảng ủy, Ban Giám đốc Học viện, toàn thể cán bộ, giảng viên, học viên, nhân viên, chiến sĩ Học viện quyết tâm nêu cao tinh thần tự lực, tự cường, khắc phục khó khăn, đoàn kết, tích cực, chủ động, đổi mới, sáng tạo, cống hiến nhiều hơn nữa công sức, trí tuệ và nhiệt huyết, lập nên những chiến công mới, thành tích vẻ vang mới, góp phần xây dựng Đảng bộ trong sạch vững mạnh, Học viện thông minh, hiện đại, vững mạnh toàn diện “Mẫu mực, tiêu biểu”, xứng đáng là một trung tâm giáo dục đào tạo và nghiên cứu khoa học quân sự hàng đầu, có uy tín của quân đội và đất nước; góp phần tích cực vào sự nghiệp xây dựng Quân đội, củng cố quốc phòng và bảo vệ Tổ quốc trong Kỷ nguyên vươn mình của dân tộc, vì hòa bình, độc lập, dân chủ, giàu mạnh, phồn vinh, văn minh, hạnh phúc, vững bước đi lên chủ nghĩa xã hội.
+                        </p>
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-bold text-army-green mb-4 mt-10 flex items-center">
+                    <i class="fas fa-user-tie text-army-gold mr-3"></i>3. Giám đốc (viện trưởng), Chính ủy (Chính trị ủy viên, Phó Giám đốc về Chính trị) Học viện qua các thời kỳ
+                </h3>
+                
+                <h4 class="font-bold text-lg text-army-red mt-6 mb-4">a) Giám đốc (viện trưởng) qua các thời kỳ</h4>
+                
+                <div class="portrait-grid font-sans">
+                    <!-- HƯỚNG DẪN: Sửa tên các file ảnh trong src="..." cho đúng tên file thực tế của bạn -->
+                    <div class="portrait-card">
+                        <img src="images/gd-tran-hung-nghia.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Trần Hưng Nghĩa</p>
+                        <p class="portrait-date">(7/1946 – 12/1946)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/gd-hoang-van-thai.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Hoàng Văn Thái</p>
+                        <p class="portrait-date">(7/1947 – 12/1947)<br>(5/1949 – 12/1949)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/gd-hoang-van-dien.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Hoàng Văn Điền</p>
+                        <p class="portrait-date">(12/1947 – 02/1948)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/gd-cao-xuan-ho.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Cao Xuân Hổ</p>
+                        <p class="portrait-date">(3/1948 – 5/1948)<br>(12/1949 – 3/1950)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/gd-le-thiet-hung.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Lê Thiết Hùng</p>
+                        <p class="portrait-date">(5/1948 – 02/1949)<br>(3/1950 – 12/1954)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/gd-dao-chinh-nam.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Đào Chính Nam</p>
+                        <p class="portrait-date">(02/1949 – 5/1949)<br>(8/1952 – 6/1953)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/gd-ngo-tan-van.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Ngô Tấn Văn</p>
+                        <p class="portrait-date">(6/1953 – 02/1954)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/gd-le-trong-tan.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Lê Trọng Tấn</p>
+                        <p class="portrait-date">(12/1954 – 12/1955)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/gd-hoang-minh-thao.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Hoàng Minh Thảo</p>
+                        <p class="portrait-date">(4/1954 – 3/1961)<br>(01/1965 – 6/1966)<br>(5/1976 – 3/1977)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/gd-tran-van-tra.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Trần Văn Trà</p>
+                        <p class="portrait-date">(3/1961 – 5/1964)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/gd-vuong-thua-vu.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Vương Thừa Vũ</p>
+                        <p class="portrait-date">(5/1964 – 01/1965)<br>(6/1966 – 5/1976)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/gd-vu-lang.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Vũ Lăng</p>
+                        <p class="portrait-date">(3/1977 – 10/1988)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/gd-nguyen-huu-an.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Nguyễn Hữu An</p>
+                        <p class="portrait-date">(01/1988 – 9/1991)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/gd-khieu-anh-lan.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Khiếu Anh Lân</p>
+                        <p class="portrait-date">(9/1991 – 7/1995)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/gd-le-van-an.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Lê Văn An</p>
+                        <p class="portrait-date">(7/1995 – 11/2000)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/gd-dao-van-loi.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Đào Văn Lợi</p>
+                        <p class="portrait-date">(11/2000 – 01/2008)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/gd-nguyen-duc-xe.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Nguyễn Đức Xê</p>
+                        <p class="portrait-date">(01/2008 – 10/2011)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/gd-tran-xuan-ninh.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Trần Xuân Ninh</p>
+                        <p class="portrait-date">(10/2011 – 12/2014)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/gd-hoang-van-minh.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Hoàng Văn Minh</p>
+                        <p class="portrait-date">(12/2014 – 12/2021)</p>
+                    </div>
+                    <div class="portrait-card bg-yellow-50 border-army-gold shadow-md">
+                        <img src="images/gd-do-minh-xuong.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name text-army-red">Đ/c Đỗ Minh Xương</p>
+                        <p class="portrait-date font-bold text-army-green">(12/2021 đến nay)</p>
+                    </div>
+                </div>
+
+                <h4 class="font-bold text-lg text-army-red mt-8 mb-4">b) Chính ủy (Chính trị ủy viên, Phó Giám đốc về Chính trị) qua các thời kỳ</h4>
+                
+                <div class="portrait-grid font-sans">
+                    <div class="portrait-card">
+                        <img src="images/cu-hoang-van-dien.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Hoàng Văn Điền</p>
+                        <p class="portrait-date">(7/1946 – 8/1946)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/cu-le-hien-mai.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Lê Hiến Mai</p>
+                        <p class="portrait-date">(9/1946 – 7/1947)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/cu-tran-tu-binh.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Trần Tử Bình</p>
+                        <p class="portrait-date">(7/1947 – 12/1947)<br>(4/1949 – 8/1952)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/cu-hoang-muoi.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Hoàng Mười</p>
+                        <p class="portrait-date">(12/1947 – 7/1948)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/cu-phan-phuc-tuong.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Phan Phúc Tường</p>
+                        <p class="portrait-date">(7/1948 – 4/1949)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/cu-ngo-tan-van.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Ngô Tấn Văn</p>
+                        <p class="portrait-date">(8/1952 – 6/1953)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/cu-hoang-phuong.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Hoàng Phương</p>
+                        <p class="portrait-date">(9/1954 – 9/1956)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/cu-le-chuong.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Lê Chưởng</p>
+                        <p class="portrait-date">(3/1961 – 01/1965)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/cu-nguyen-xuan-hoang.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Nguyễn Xuân Hoàng</p>
+                        <p class="portrait-date">(01/1965 – 5/1965)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/cu-ta-xuan-thu.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Tạ Xuân Thu</p>
+                        <p class="portrait-date">(5/1969 – 10/1971)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/cu-nguyen-quyet.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Nguyễn Quyết</p>
+                        <p class="portrait-date">(6/1974 – 9/1976)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/cu-nguyen-van-thanh.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Nguyễn Văn Thanh</p>
+                        <p class="portrait-date">(9/1976 - 02/1978)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/cu-nguyen-nam-thang.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Nguyễn Nam Thắng</p>
+                        <p class="portrait-date">(12/1977 – 5/1979)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/cu-nguyen-van-tong.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Nguyễn Văn Tòng</p>
+                        <p class="portrait-date">(5/1979 – 12/1983)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/cu-dang-hong-thanh.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Đặng Hồng Thanh</p>
+                        <p class="portrait-date">(10/1985 – 9/1988)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/cu-tran-nguyen-do.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Trần Nguyên Độ</p>
+                        <p class="portrait-date">(4/1986 – 9/1988)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/cu-duong-minh-ngo.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Dương Minh Ngọ</p>
+                        <p class="portrait-date">(10/1988 – 11/1991)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/cu-nguyen-van-thai.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Nguyễn Văn Thái</p>
+                        <p class="portrait-date">(12/1991 – 6/1997)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/cu-le-ngoc-sanh.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Lê Ngọc Sanh</p>
+                        <p class="portrait-date">(6/1997 – 6/2005)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/cu-le-van-bay.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Lê Văn Bảy</p>
+                        <p class="portrait-date">(6/2005 – 02/2009)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/cu-tran-xuan-bang.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Trần Xuân Bảng</p>
+                        <p class="portrait-date">(02/2009 – 12/2014)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/cu-le-anh-tho.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Lê Anh Thơ</p>
+                        <p class="portrait-date">(12/2014 – 3/2018)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/cu-le-quang-xuan.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Lê Quang Xuân</p>
+                        <p class="portrait-date">(3/2018 – 8/2022)</p>
+                    </div>
+                    <div class="portrait-card">
+                        <img src="images/cu-do-van-banh.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name">Đ/c Đỗ Văn Bảnh</p>
+                        <p class="portrait-date">(8/2022 – 11/2023)</p>
+                    </div>
+                    <div class="portrait-card bg-yellow-50 border-army-gold shadow-md">
+                        <img src="images/gd-tran-danh-khai.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23eae7db\'/><text x=\'50%\' y=\'50%\' text-anchor=\'middle\' fill=\'%23999\'>Ảnh</text></svg>'">
+                        <p class="portrait-name text-army-red">Đ/c Trần Danh Khải</p>
+                        <p class="portrait-date font-bold text-army-green">(11/2023 đến nay)</p>
+                    </div>
+                </div>
+
+            </article>
+
+            <!-- CÂU 2 -->
+            <article id="cau-2" class="dictionary-entry">
+                <h2 class="text-2xl font-bold text-army-red mb-6 uppercase flex items-center">
+                    <span class="bg-army-red text-white w-10 h-10 flex items-center justify-center rounded-full mr-4 text-lg shadow-inner">2</span>
+                    Câu 2: Bốn lần Bác Hồ về thăm Học viện
+                </h2>
+                
+                <div class="bg-paper-dark p-6 rounded-lg mb-8 italic border-l-4 border-army-gold text-gray-700 shadow-sm relative">
+                    <i class="fas fa-question-circle absolute -top-3 -left-3 text-2xl text-army-gold bg-paper-dark rounded-full"></i>
+                    <strong>Hỏi:</strong> Từ khi thành lập đến nay, Học viện Lục quân vinh dự được Bác Hồ đến thăm mấy lần, vào thời gian nào?
+                </div>
+
+                <p class="mb-4 text-justify leading-relaxed">
+                    Là một trung tâm đào tạo cán bộ chỉ huy – tham mưu cấp chiến thuật, chiến dịch có trình độ đại học, sau đại học và một trong những trung tâm nghiên cứu khoa học, nghệ thuật quân sự của Quân đội ta. Học viện Lục quân có vinh dự lớn là luôn nhận được sự quan tâm, chỉ đạo tận tình của Chủ tịch Hồ Chí Minh kính yêu. Trong quá trình xây dựng, phát triển 80 năm qua, Học viện vinh dự được Bác Hồ đến thăm và nói chuyện 4 lần:
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8 font-sans">
+                    <!-- Lần 1 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-army-gold relative hover:shadow-lg transition group">
+                        <i class="fas fa-star text-4xl text-gray-100 absolute top-4 right-4 group-hover:text-yellow-100 transition transform group-hover:scale-110"></i>
+                        <h4 class="font-bold text-lg text-army-red mb-3 flex items-center relative z-10"><i class="fas fa-medal text-army-gold mr-2"></i> Lần thứ nhất</h4>
+                        <p class="text-sm text-gray-500 font-bold mb-3"><i class="far fa-clock mr-1"></i> Cuối tháng 10/1946</p>
+                        <p class="text-gray-700 text-justify leading-relaxed relative z-10">Vào một buổi sáng đẹp trời khi lớp bổ túc quân sự khóa 2 đang học tập trung ở hội trường thì bất ngờ được tin Bác Hồ đến thăm. Bác nói về tình hình nhiệm vụ cách mạng: <em>“Đất nước ta độc lập rồi nhưng tình hình đang căng lắm... Cho nên ai cũng phải làm việc hết sức mình trong dạy, học và công tác để lớp đạt kết quả tốt”</em>. Bác nhắc lại những năm tháng gian khổ: <em>“Đất nước mình còn nghèo, mọi người phải chịu đựng gian khổ để làm tròn nhiệm vụ”</em>.</p>
+                    </div>
+
+                    <!-- Lần 2 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-army-gold relative hover:shadow-lg transition group">
+                        <i class="fas fa-star text-4xl text-gray-100 absolute top-4 right-4 group-hover:text-yellow-100 transition transform group-hover:scale-110"></i>
+                        <h4 class="font-bold text-lg text-army-red mb-3 flex items-center relative z-10"><i class="fas fa-medal text-army-gold mr-2"></i> Lần thứ hai</h4>
+                        <p class="text-sm text-gray-500 font-bold mb-3"><i class="far fa-clock mr-1"></i> Cuối tháng 8/1947</p>
+                        <p class="text-gray-700 text-justify leading-relaxed relative z-10">Lớp bổ túc cán bộ trung cấp khóa 1 vinh dự được đón Bác đến thăm cùng đồng chí Khuất Duy Tiến và Trần Duy Hưng. Bác dạy: <em>“Một người cán bộ tốt phải có đạo đức cách mạng... Dùng binh thắng bại nhiều lúc quyết định trong năm, mười phút. Vậy các đồng chí phải làm sao cho những mệnh lệnh ở trên xuống được nhanh chóng và thi hành chu đáo”</em>. Đồng chí Vũ Lăng thay mặt 93 học viên hứa: <em>“Quyết tâm làm theo lời Bác dạy”</em>.</p>
+                    </div>
+
+                    <!-- Lần 3 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-army-gold relative hover:shadow-lg transition group">
+                        <i class="fas fa-star text-4xl text-gray-100 absolute top-4 right-4 group-hover:text-yellow-100 transition transform group-hover:scale-110"></i>
+                        <h4 class="font-bold text-lg text-army-red mb-3 flex items-center relative z-10"><i class="fas fa-medal text-army-gold mr-2"></i> Lần thứ ba</h4>
+                        <p class="text-sm text-gray-500 font-bold mb-3"><i class="far fa-clock mr-1"></i> Cuối tháng 7/1949</p>
+                        <p class="text-gray-700 text-justify leading-relaxed relative z-10">Bác đến thăm và nói chuyện với toàn thể cán bộ, giảng viên và học viên khóa 4 của Trường Bổ túc Quân chính trung cấp, nhân dịp Bộ Tổng chỉ huy tổ chức hội nghị <em>“Rèn cán chỉnh quân”</em> cho cán bộ trung, cao cấp tại trường.</p>
+                    </div>
+
+                    <!-- Lần 4 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-army-gold relative hover:shadow-lg transition group">
+                        <i class="fas fa-star text-4xl text-gray-100 absolute top-4 right-4 group-hover:text-yellow-100 transition transform group-hover:scale-110"></i>
+                        <h4 class="font-bold text-lg text-army-red mb-3 flex items-center relative z-10"><i class="fas fa-medal text-army-gold mr-2"></i> Lần thứ tư</h4>
+                        <p class="text-sm text-gray-500 font-bold mb-3"><i class="far fa-clock mr-1"></i> Tối 21/3/1953</p>
+                        <p class="text-gray-700 text-justify leading-relaxed relative z-10">Bác đến thăm Trường bổ túc Quân chính sơ cấp. Bác tặng 4 huy hiệu làm phần thưởng và căn dặn: <em>“Muốn kháng chiến thắng lợi, học tập thành công thì mọi người phải quyết tâm đoàn kết thi đua"</em>. Bác nhắc: <em>“Mỗi đơn vị phải dành một huy hiệu để tặng anh nuôi xuất sắc nhất"</em>. Từ đó <em>“Quyết tâm, đoàn kết, thi đua”</em> trở thành phương châm chỉ đạo của toàn trường.</p>
+                    </div>
+                </div>
+
+                <figure class="my-8 text-center">
+                    <img src="images/bac-ho-den-tham.jpg" alt="Bác Hồ đến thăm Học viện" class="w-full max-w-3xl mx-auto rounded shadow border border-gray-300 bg-white p-2 min-h-[200px]" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'300\'><rect width=\'100%\' height=\'100%\' fill=\'%23e5e3db\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'18\' text-anchor=\'middle\' fill=\'%23999\'>[images/bac-ho-den-tham.jpg]</text></svg>'">
+                    <figcaption class="mt-3 text-sm text-gray-600 font-sans italic"> Bác Hồ đến thăm và nói chuyện với cán bộ, học viên Lớp bổ túc quân sự trung cấp lần thứ II (Tháng 10 năm 1946)</figcaption>
+                </figure>
+
+                <p class="mt-6 text-justify leading-relaxed">
+                    Bốn lần đến thăm Học viện Lục quân, Bác đã dành cho Học viện những tình cảm thân thương trìu mến. Lời nói, cử chỉ, phong cách của Bác trong những lần đến thăm còn in đậm trong ký ức của mỗi cán bộ, giảng viên, học viên, hạ sỹ quan, chiến sỹ, công nhân viên toàn Học viện, truyền cho Học viện một sức mạnh lớn lao trong thực hiện các nhiệm vụ được giao.
+                </p>
+            </article>
+
+            <!-- CÂU 3 -->
+            <article id="cau-3" class="dictionary-entry">
+                <h2 class="text-2xl font-bold text-army-red mb-6 uppercase flex items-center">
+                    <span class="bg-army-red text-white w-10 h-10 flex items-center justify-center rounded-full mr-4 text-lg shadow-inner">3</span>
+                    Câu 3: Các lần đổi tên và thay đổi địa điểm
+                </h2>
+                
+                <div class="bg-paper-dark p-6 rounded-lg mb-8 italic border-l-4 border-army-gold text-gray-700 shadow-sm relative">
+                    <i class="fas fa-question-circle absolute -top-3 -left-3 text-2xl text-army-gold bg-paper-dark rounded-full"></i>
+                    <strong>Hỏi:</strong> Từ khi thành lập đến nay, Học viện Lục quân đã trải qua mấy lần đổi tên và thay đổi địa điểm đóng quân? Vào thời gian nào? Ở đâu?
+                </div>
+
+                <h3 class="text-xl font-bold text-army-green mb-6 mt-8 flex items-center">
+                    <i class="fas fa-exchange-alt text-army-gold mr-3"></i> 11 Lần Đổi Tên Trong Lịch Sử
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10 font-sans">
+                    <div class="bg-white p-4 border border-gray-200 rounded shadow-sm flex items-start hover:shadow transition">
+                        <span class="font-bold text-army-gold text-xl mr-3">1.</span>
+                        <div><strong>Lớp Huấn luyện Bổ túc Quân sự trung cấp</strong><br><span class="text-xs text-gray-500"><i class="far fa-calendar mr-1"></i>07/7/1946 - Thành lập tại Tông, thị xã Sơn Tây (nay thuộc Hà Nội).</span></div>
+                    </div>
+                    <div class="bg-white p-4 border border-gray-200 rounded shadow-sm flex items-start hover:shadow transition">
+                        <span class="font-bold text-army-gold text-xl mr-3">2.</span>
+                        <div><strong>Lớp Bổ túc cán bộ Quân sự trung cấp</strong><br><span class="text-xs text-gray-500">Mở rộng quy mô và nội dung đào tạo trong kháng chiến chống Pháp.</span></div>
+                    </div>
+                    <div class="bg-white p-4 border border-gray-200 rounded shadow-sm flex items-start hover:shadow transition">
+                        <span class="font-bold text-army-gold text-xl mr-3">3.</span>
+                        <div><strong>Trường Bổ túc cán bộ Quân sự trung cấp</strong><br><span class="text-xs text-gray-500">Từng bước kiện toàn tổ chức nhà trường.</span></div>
+                    </div>
+                    <div class="bg-white p-4 border border-gray-200 rounded shadow-sm flex items-start hover:shadow transition">
+                        <span class="font-bold text-army-gold text-xl mr-3">4.</span>
+                        <div><strong>Trường Bổ túc Quân chính trung cấp</strong><br><span class="text-xs text-gray-500">Kết hợp đào tạo quân sự với giáo dục chính trị cho cán bộ.</span></div>
+                    </div>
+                    <div class="bg-white p-4 border border-gray-200 rounded shadow-sm flex items-start hover:shadow transition">
+                        <span class="font-bold text-army-gold text-xl mr-3">5.</span>
+                        <div><strong>Trường Bổ túc Quân chính trong nước và nước ngoài</strong><br><span class="text-xs text-gray-500">Đáp ứng yêu cầu đào tạo cán bộ cho các chiến trường và nhiệm vụ quốc tế.</span></div>
+                    </div>
+                    <div class="bg-white p-4 border border-gray-200 rounded shadow-sm flex items-start hover:shadow transition">
+                        <span class="font-bold text-army-gold text-xl mr-3">6.</span>
+                        <div><strong>Trường Bổ túc Quân sự trung - cao cấp</strong><br><span class="text-xs text-gray-500">Tập trung bồi dưỡng cán bộ chỉ huy, tham mưu cấp cao hơn.</span></div>
+                    </div>
+                    <div class="bg-white p-4 border border-gray-200 rounded shadow-sm flex items-start hover:shadow transition">
+                        <span class="font-bold text-army-gold text-xl mr-3">7.</span>
+                        <div><strong>Trường Quân chính trung - cao cấp</strong><br><span class="text-xs text-gray-500">Phù hợp với yêu cầu nâng cao chất lượng đào tạo trong thời kỳ mới.</span></div>
+                    </div>
+                    <div class="bg-white p-4 border border-gray-200 rounded shadow-sm flex items-start hover:shadow transition">
+                        <span class="font-bold text-army-gold text-xl mr-3">8.</span>
+                        <div><strong>Học viện Quân chính</strong><br><span class="text-xs text-gray-500"><i class="far fa-calendar mr-1"></i>1961 - Thành lập trên cơ sở sáp nhập các cơ sở đào tạo quân sự và chính trị.</span></div>
+                    </div>
+                    <div class="bg-white p-4 border border-gray-200 rounded shadow-sm flex items-start hover:shadow transition">
+                        <span class="font-bold text-army-gold text-xl mr-3">9.</span>
+                        <div><strong>Học viện Quân sự</strong><br><span class="text-xs text-gray-500"><i class="far fa-calendar mr-1"></i>1965 - Thực hiện nhiệm vụ đào tạo cán bộ chỉ huy, tham mưu cấp chiến dịch.</span></div>
+                    </div>
+                    <div class="bg-white p-4 border border-gray-200 rounded shadow-sm flex items-start hover:shadow transition">
+                        <span class="font-bold text-army-gold text-xl mr-3">10.</span>
+                        <div><strong>Học viện Quân sự cao cấp</strong><br><span class="text-xs text-gray-500">Đáp ứng yêu cầu chỉ đạo, chỉ huy chiến tranh trong giai đoạn ác liệt.</span></div>
+                    </div>
+                    <div class="bg-army-light text-white p-4 border border-army-green rounded shadow-md flex items-center md:col-span-2 transform hover:-translate-y-1 transition text-lg">
+                        <span class="font-bold text-army-gold text-2xl mr-4 shadow-sm">11.</span>
+                        <div>
+                            <strong>Học viện Lục quân</strong>
+                            <div class="text-sm text-gray-200 mt-1"><i class="far fa-calendar mr-1"></i>Từ ngày 16/12/1981 đến nay</div>
+                            <div class="text-xs font-serif mt-1">Tên gọi chính thức, ổn định, phản ánh đầy đủ vị trí, chức năng của Học viện trong thời kỳ xây dựng và bảo vệ Tổ quốc.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-bold text-army-green mb-8 flex items-center">
+                    <i class="fas fa-map-marked-alt text-army-gold mr-3"></i> Các lần thay đổi địa điểm đóng quân
+                </h3>
+                
+                <!-- Dòng thời gian có Icon -->
+                <div class="space-y-6 border-l-2 border-dashed border-army-gold ml-3 md:ml-6 pl-6 relative font-sans">
+                    
+                    <div class="relative">
+                        <div class="absolute -left-[43px] md:-left-[43px] top-0 bg-gray-500 text-white w-10 h-10 rounded-full flex items-center justify-center border-4 border-paper-light shadow-md"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="bg-white p-5 rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition">
+                            <h4 class="font-bold text-army-green text-lg">1. Giai đoạn đầu thành lập (1946)</h4>
+                            <p class="text-gray-600 mt-2"><strong>Địa điểm:</strong> Tông, thị xã Sơn Tây (nay thuộc thành phố Hà Nội).</p>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <div class="absolute -left-[43px] md:-left-[43px] top-0 bg-gray-500 text-white w-10 h-10 rounded-full flex items-center justify-center border-4 border-paper-light shadow-md"><i class="fas fa-route"></i></div>
+                        <div class="bg-white p-5 rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition">
+                            <h4 class="font-bold text-army-green text-lg">2. Giai đoạn kháng chiến chống Pháp (1946 - 1954)</h4>
+                            <p class="text-gray-600 mt-2">Nhà trường nhiều lần thay đổi vị trí đóng quân tại các địa bàn thuộc trung du và miền núi phía Bắc.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <div class="absolute -left-[43px] md:-left-[43px] top-0 bg-gray-500 text-white w-10 h-10 rounded-full flex items-center justify-center border-4 border-paper-light shadow-md"><i class="fas fa-shoe-prints"></i></div>
+                        <div class="bg-white p-5 rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition">
+                            <h4 class="font-bold text-army-green text-lg">3. Giai đoạn miền Bắc và chống Mỹ (1954 - 1975)</h4>
+                            <p class="text-gray-600 mt-2">Học viện tiếp tục đóng quân tại nhiều địa điểm khác nhau ở miền Bắc, phù hợp với yêu cầu huấn luyện, đào tạo và chi viện cho chiến trường miền Nam.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <div class="absolute -left-[43px] md:-left-[43px] top-0 bg-army-red text-white w-10 h-10 rounded-full flex items-center justify-center border-4 border-paper-light shadow-lg"><i class="fas fa-building"></i></div>
+                        <div class="bg-white p-5 rounded-lg shadow-md border-t-4 border-army-red hover:shadow-lg transition">
+                            <h4 class="font-bold text-army-red text-lg">4. Giai đoạn ổn định và phát triển lâu dài (1976 - nay)</h4>
+                            <p class="text-gray-700 mt-2 font-bold"><i class="fas fa-location-arrow text-army-gold mr-2"></i>Địa điểm: Thành phố Đà Lạt, tỉnh Lâm Đồng.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </article>
+
+            <!-- CÂU 4 -->
+            <article id="cau-4" class="dictionary-entry">
+                <h2 class="text-2xl font-bold text-army-red mb-6 uppercase flex items-center">
+                    <span class="bg-army-red text-white w-10 h-10 flex items-center justify-center rounded-full mr-4 text-lg shadow-inner">4</span>
+                    Câu 4: Chức danh khoa học, Nhà giáo & Phần thưởng
+                </h2>
+                
+                <div class="bg-paper-dark p-6 rounded-lg mb-8 italic border-l-4 border-army-gold text-gray-700 shadow-sm relative">
+                    <i class="fas fa-question-circle absolute -top-3 -left-3 text-2xl text-army-gold bg-paper-dark rounded-full"></i>
+                    <strong>Hỏi:</strong> Tính đến tháng 12 năm 2025, Học viện có bao nhiêu Giáo sư, Phó Giáo sự, Nhà giáo nhân dân, Nhà giáo ưu tú? Được Đảng, Nhà nước ta tặng thưởng những phần thưởng cao qúy nào?
+                </div>
+
+                <!-- Thống kê nổi bật bằng Icon Boxes -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10 font-sans">
+                    <div class="bg-white p-5 rounded-xl shadow-sm border-b-4 border-army-gold text-center hover:-translate-y-1 transition transform">
+                        <i class="fas fa-user-graduate text-4xl text-gray-300 mb-3 block"></i>
+                        <div class="text-4xl font-bold text-army-green mb-1">05</div>
+                        <div class="text-xs font-bold text-gray-500 uppercase">Giáo sư</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border-b-4 border-army-gold text-center hover:-translate-y-1 transition transform">
+                        <i class="fas fa-users text-4xl text-gray-300 mb-3 block"></i>
+                        <div class="text-4xl font-bold text-army-green mb-1">108</div>
+                        <div class="text-xs font-bold text-gray-500 uppercase">Phó Giáo sư</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border-b-4 border-army-red text-center hover:-translate-y-1 transition transform">
+                        <i class="fas fa-award text-4xl text-gray-300 mb-3 block"></i>
+                        <div class="text-4xl font-bold text-army-red mb-1">02</div>
+                        <div class="text-xs font-bold text-gray-500 uppercase">Nhà giáo Nhân dân</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border-b-4 border-army-red text-center hover:-translate-y-1 transition transform">
+                        <i class="fas fa-medal text-4xl text-gray-300 mb-3 block"></i>
+                        <div class="text-4xl font-bold text-army-red mb-1">22</div>
+                        <div class="text-xs font-bold text-gray-500 uppercase">Nhà giáo Ưu tú</div>
+                    </div>
+                </div>
+
+                <p class="mb-4 text-justify leading-relaxed">
+                    <strong>A.</strong> Từ khi thành lập đến tháng 12/2025, Học viện Lục quân đã có 05 đồng chí được phong chức danh Giáo sư, 108 đồng chí được phong chức danh Phó Giáo sư. Đó là các đồng chí sau:
+                </p>
+
+                <h4 class="font-bold text-lg text-army-green mt-6 mb-2 flex items-center"><i class="fas fa-chevron-circle-right text-army-gold text-sm mr-2"></i> 05 Giáo sư</h4>
+                <p class="text-sm text-gray-600 mb-2 font-sans italic">- là những nhà khoa học quân sự đầu ngành, có nhiều đóng góp quan trọng trong nghiên cứu lý luận quân sự, nghệ thuật quân sự Việt Nam và công tác đào tạo cán bộ chỉ huy, tham mưu.</p>
+                <div class="overflow-x-auto shadow-sm rounded-lg">
+                    <table>
+                        <thead>
+                            <tr><th class="w-16 text-center">STT</th><th>HỌ VÀ TÊN</th><th>CẤP BẬC, CHỨC VỤ</th><th class="text-center">NĂM CÔNG NHẬN</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="text-center font-sans">1</td><td><strong>Vũ Lăng</strong></td><td>Thượng tướng, Viện trưởng</td><td class="text-center font-sans">1988</td></tr>
+                            <tr><td class="text-center font-sans">2</td><td><strong>Huỳnh Nghĩ</strong></td><td>Thiếu tướng, Phó Giám đốc Học viện</td><td class="text-center font-sans">1996</td></tr>
+                            <tr><td class="text-center font-sans">3</td><td><strong>Nguyễn Đức Quý</strong></td><td>Thiếu tướng, Phó Giám đốc Học viện</td><td class="text-center font-sans">2002</td></tr>
+                            <tr><td class="text-center font-sans">4</td><td><strong>Lương Minh Cao</strong></td><td>Đại tá, Trưởng phòng KH-CN-MT</td><td class="text-center font-sans">2004</td></tr>
+                            <tr><td class="text-center font-sans">5</td><td><strong>Nguyễn Đình Bình</strong></td><td>Thiếu tướng, Phó Giám đốc Học viện</td><td class="text-center font-sans">2015</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4 class="font-bold text-lg text-army-green mt-8 mb-2 flex items-center"><i class="fas fa-chevron-circle-right text-army-gold text-sm mr-2"></i> 108 Phó Giáo sư</h4>
+                <p class="text-sm text-gray-600 mb-2 font-sans italic">- lực lượng nòng cốt trong giảng dạy, nghiên cứu khoa học, trực tiếp nâng cao chất lượng đào tạo, bồi dưỡng cán bộ các cấp cho toàn quân.</p>
+                <div class="overflow-x-auto shadow-sm max-h-96 border border-[#d1cdbf] rounded-lg">
+                    <table>
+                        <thead>
+                            <tr><th class="w-16 text-center">STT</th><th>HỌ VÀ TÊN</th><th>CẤP BẬC, CHỨC VỤ</th><th class="text-center">NĂM</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="text-center">1</td><td>Trà Công</td><td>Đại tá, Chủ nhiệm Khoa Hóa học</td><td class="text-center">1988</td></tr>
+                            <tr><td class="text-center">2</td><td>Huỳnh Nghĩ</td><td>Thiếu tướng, Phó Giám đốc Học viện</td><td class="text-center">1991</td></tr>
+                            <tr><td class="text-center">3</td><td>Nguyễn Hữu An</td><td>Thượng tướng, Viện trưởng</td><td class="text-center">1991</td></tr>
+                            <tr><td class="text-center">4</td><td>Khiếu Anh Lân</td><td>Thiếu tướng, Giám đốc Học viện</td><td class="text-center">1991</td></tr>
+                            <tr><td class="text-center">5</td><td>Hoàng Lê</td><td>Thiếu tướng, Phó Giám đốc Học viện</td><td class="text-center">1991</td></tr>
+                            <tr><td class="text-center">6</td><td>Lê Đức Nhân</td><td>Đại tá, Chủ nhiệm Khoa Chiến thuật</td><td class="text-center">1991</td></tr>
+                            <tr><td class="text-center">7</td><td>Nguyễn Đức Quý</td><td>Thiếu tướng, Phó Giám đốc Học viện</td><td class="text-center">1996</td></tr>
+                            <tr><td class="text-center">8</td><td>Lương Minh Cao</td><td>Đại tá, Trưởng phòng KH-CN&MT</td><td class="text-center">1996</td></tr>
+                            <tr><td class="text-center">9</td><td>Hồ Quốc Thúc</td><td>Đại tá, Trưởng phòng Đào tạo</td><td class="text-center">1996</td></tr>
+                            <tr><td class="text-center">10</td><td>Phạm Văn Rạng</td><td>Đại tá, Phó Trưởng phòng KHQS</td><td class="text-center">1996</td></tr>
+                            <tr><td class="text-center">11</td><td>Nguyễn Văn Hòa</td><td>Thượng tá, Chủ nhiệm Khoa Công binh</td><td class="text-center">1996</td></tr>
+                            <tr><td class="text-center">12</td><td>Phạm Văn Đoan</td><td>Đại tá, Trưởng phòng KH-CN&MT</td><td class="text-center">2002</td></tr>
+                            <tr><td class="text-center">13</td><td>Trần Quang Minh</td><td>Đại tá, Chủ nhiệm Khoa Phương pháp huấn luyện</td><td class="text-center">2002</td></tr>
+                            <tr><td class="text-center">14</td><td>Trần Văn Quyến</td><td>Đại tá, Hệ trưởng Hệ Đào tạo SĐH</td><td class="text-center">2002</td></tr>
+                            <tr><td class="text-center">15</td><td>Bùi Thanh Bình</td><td>Đại tá, Phó Chủ nhiệm Khoa Chiến thuật</td><td class="text-center">2002</td></tr>
+                            <tr><td class="text-center">16</td><td>Nguyễn Đôn Tuân</td><td>Đại tá, Trưởng phòng SĐH</td><td class="text-center">2003</td></tr>
+                            <tr><td class="text-center">17</td><td>Bùi Thúc Bình</td><td>Đại tá, Phó Chủ nhiệm Khoa Pháo binh</td><td class="text-center">2003</td></tr>
+                            <tr><td class="text-center">18</td><td>Lê Đình Ký</td><td>Đại tá, Chủ nhiệm Khoa HC-KT</td><td class="text-center">2003</td></tr>
+                            <tr><td class="text-center">19</td><td>Đào Văn Lợi</td><td>Trung tướng, Giám đốc Học viện</td><td class="text-center">2004</td></tr>
+                            <tr><td class="text-center">20</td><td>Nguyễn Đình Bình</td><td>Đại tá, Chủ nhiệm Khoa CH-TM</td><td class="text-center">2004</td></tr>
+                            <tr><td class="text-center">21</td><td>Đỗ Đức Trần</td><td>Đại tá, Chủ nhiệm Khoa Chiến dịch</td><td class="text-center">2004</td></tr>
+                            <tr><td class="text-center">22</td><td>Nguyễn Quang Thi</td><td>Đại tá, Trưởng ban Biên tập xuất bản</td><td class="text-center">2004</td></tr>
+                            <tr><td class="text-center">23</td><td>Nghiêm Quốc Việt</td><td>Đại tá, Chủ nhiệm Khoa QSĐP</td><td class="text-center">2004</td></tr>
+                            <tr><td class="text-center">24</td><td>Nguyễn Đức Xê</td><td>Thiếu tướng, Hiệu trưởng Trường SQLQ2</td><td class="text-center">2005</td></tr>
+                            <tr><td class="text-center">25</td><td>Nguyễn Duy Tân</td><td>Đại tá, Phó Chủ nhiệm Khoa TTG</td><td class="text-center">2005</td></tr>
+                            <tr><td class="text-center">26</td><td>Đặng Ngọc Toàn</td><td>Đại tá, Phó Chủ nhiệm Khoa Pháo binh</td><td class="text-center">2006</td></tr>
+                            <tr><td class="text-center">27</td><td>Nguyễn Hữu Mão</td><td>Thiếu tướng, Phó Giám đốc Học viện</td><td class="text-center">2007</td></tr>
+                            <tr><td class="text-center">28</td><td>Dương Kim Hồng</td><td>Đại tá, Chủ nhiệm Khoa Chiến dịch</td><td class="text-center">2007</td></tr>
+                            <tr><td class="text-center">29</td><td>Phạm Hồng Phi</td><td>Đại tá, Chủ nhiệm Khoa MLN, TTHCM</td><td class="text-center">2007</td></tr>
+                            <tr><td class="text-center">30</td><td>Hoàng Ngọc Liên</td><td>Đại tá, Phó Chủ nhiệm Khoa Pháo binh</td><td class="text-center">2007</td></tr>
+                            <tr><td class="text-center">31</td><td>Trần Xuân Bảng</td><td>Trung tướng, Chính ủy Học viện</td><td class="text-center">2009</td></tr>
+                            <tr><td class="text-center">32</td><td>Trần Văn Bộ</td><td>Thiếu tướng, Phó Chính ủy HV</td><td class="text-center">2009</td></tr>
+                            <tr><td class="text-center">33</td><td>Vũ Đức Hinh</td><td>Trung tướng, Hiệu trưởng TSQLQ2</td><td class="text-center">2009</td></tr>
+                            <tr><td class="text-center">34</td><td>Phan Đình Thiên</td><td>Đại tá, Trưởng Phòng Đào tạo</td><td class="text-center">2009</td></tr>
+                            <tr><td class="text-center">35</td><td>Mai Ngọc Hợp</td><td>Đại tá, Trưởng phòng KHQS</td><td class="text-center">2009</td></tr>
+                            <tr><td class="text-center">36</td><td>Lê Anh Điều</td><td>Đại tá, Phó Trưởng Phòng SĐH</td><td class="text-center">2009</td></tr>
+                            <tr><td class="text-center">37</td><td>Nguyễn Lương Mão</td><td>Đại tá, Chủ nhiệm Khoa Trinh sát</td><td class="text-center">2009</td></tr>
+                            <tr><td class="text-center">38</td><td>Nguyễn Văn Tuyết</td><td>Đại tá, Hệ trưởng Hệ Quốc tế</td><td class="text-center">2009</td></tr>
+                            <tr><td class="text-center">39</td><td>Nguyễn Văn Công</td><td>Đại tá, Chủ nhiệm Khoa QSĐP</td><td class="text-center">2009</td></tr>
+                            <tr><td class="text-center">40</td><td>Nguyễn Văn Minh</td><td>Đại tá, Hệ trưởng Hệ ĐT SĐH</td><td class="text-center">2009</td></tr>
+                            <tr><td class="text-center">41</td><td>Nguyễn Văn Thư</td><td>Đại tá, CN Khoa Chiến dịch</td><td class="text-center">2010</td></tr>
+                            <tr><td class="text-center">42</td><td>Lương Minh Hòa</td><td>Đại tá, CN Khoa Quân chủng</td><td class="text-center">2010</td></tr>
+                            <tr><td class="text-center">43</td><td>Hoàng Kỳ Lân</td><td>Thiếu tướng, Phó Viện trưởng Viện CLQS</td><td class="text-center">2010</td></tr>
+                            <tr><td class="text-center">44</td><td>Đậu Công Hoa</td><td>Đại tá, Chủ nhiệm Khoa CHTM</td><td class="text-center">2010</td></tr>
+                            <tr><td class="text-center">45</td><td>Bùi Hữu Doanh</td><td>Đại tá, Phó CN Khoa Chiến dịch</td><td class="text-center">2010</td></tr>
+                            <tr><td class="text-center">46</td><td>Vũ Công Quang</td><td>Đại tá, CN Khoa Thông tin</td><td class="text-center">2010</td></tr>
+                            <tr><td class="text-center">47</td><td>Nguyễn Cảnh Vinh</td><td>Đại tá, Chủ nhiệm Khoa Hóa học</td><td class="text-center">2010</td></tr>
+                            <tr><td class="text-center">48</td><td>Lê Văn Tằng</td><td>Đại tá, Phó Trưởng Phòng Đào tạo</td><td class="text-center">2011</td></tr>
+                            <tr><td class="text-center">49</td><td>Nguyễn Văn Tuân</td><td>Đại tá, CN Khoa Quân sự chung</td><td class="text-center">2011</td></tr>
+                            <tr><td class="text-center">50</td><td>Võ Duy Tuấn</td><td>Đại tá, Trưởng Ban CH - Phòng SĐH</td><td class="text-center">2011</td></tr>
+                            <tr><td class="text-center">51</td><td>Hà Ngọc Tuấn</td><td>Đại tá, Phó CN Khoa Chiến dịch</td><td class="text-center">2011</td></tr>
+                            <tr><td class="text-center">52</td><td>Nguyễn Quốc Uy</td><td>Đại tá, Chủ nhiệm Khoa Trinh sát</td><td class="text-center">2011</td></tr>
+                            <tr><td class="text-center">53</td><td>Hoàng Sơn Lâm</td><td>Đại tá, Phó Trưởng phòng Đào tạo</td><td class="text-center">2011</td></tr>
+                            <tr><td class="text-center">54</td><td>Nguyễn Ngọc Phương</td><td>Đại tá, Trưởng phòng Đào tạo</td><td class="text-center">2012</td></tr>
+                            <tr><td class="text-center">55</td><td>Trần Quốc Đạt</td><td>Đại tá, Trưởng Ban Khảo thí</td><td class="text-center">2012</td></tr>
+                            <tr><td class="text-center">56</td><td>Lê Văn Nguyên</td><td>Đại tá, CN Khoa Công binh</td><td class="text-center">2012</td></tr>
+                            <tr><td class="text-center">57</td><td>Chu Minh Hồng</td><td>Thiếu tướng, Phó Cục trưởng CNT</td><td class="text-center">2012</td></tr>
+                            <tr><td class="text-center">58</td><td>Trần Xuân Ninh</td><td>Trung tướng, Giám đốc HVLQ</td><td class="text-center">2012</td></tr>
+                            <tr><td class="text-center">59</td><td>Nguyễn Hữu Bình</td><td>Đại tá, Phó CN Khoa Pháo binh</td><td class="text-center">2013</td></tr>
+                            <tr><td class="text-center">60</td><td>Nguyễn Ngọc Chí</td><td>Đại tá, Chủ nhiệm Khoa CHTM</td><td class="text-center">2013</td></tr>
+                            <tr><td class="text-center">61</td><td>Phan Trọng Toàn</td><td>Đại tá, Phó Trưởng phòng Đào tạo</td><td class="text-center">2013</td></tr>
+                            <tr><td class="text-center">62</td><td>Trịnh Quang Thận</td><td>Đại tá, Chủ nhiệm Khoa SPQS</td><td class="text-center">2013</td></tr>
+                            <tr><td class="text-center">63</td><td>Trần Văn Thành</td><td>Đại tá, CN Khoa Chiến thuật</td><td class="text-center">2014</td></tr>
+                            <tr><td class="text-center">64</td><td>Nhâm Văn Thuỷ</td><td>Đại tá, CN Khoa Pháo binh</td><td class="text-center">2014</td></tr>
+                            <tr><td class="text-center">65</td><td>Trần Khánh Hoà</td><td>Đại tá, Trưởng phòng TT KHQS</td><td class="text-center">2014</td></tr>
+                            <tr><td class="text-center">66</td><td>Đào Văn Hùng</td><td>Đại tá, Chủ nhiệm Khoa QSĐP</td><td class="text-center">2014</td></tr>
+                            <tr><td class="text-center">67</td><td>Vũ Văn Trung</td><td>Đại tá, CN Khoa Công binh</td><td class="text-center">2014</td></tr>
+                            <tr><td class="text-center">68</td><td>Trần Đình Mai</td><td>Đại tá, Trưởng phòng Sau Đại học</td><td class="text-center">2014</td></tr>
+                            <tr><td class="text-center">69</td><td>Đỗ Viết Toản</td><td>Thiếu tướng, Hiệu trưởng TSQLQ1</td><td class="text-center">2014</td></tr>
+                            <tr><td class="text-center">70</td><td>Nguyễn Khắc Đức</td><td>Thiếu tướng, Phó Giám đốc HV</td><td class="text-center">2014</td></tr>
+                            <tr><td class="text-center">71</td><td>Nguyễn Như Hội</td><td>Đại tá, CN Khoa CTĐ, CTCT</td><td class="text-center">2014</td></tr>
+                            <tr><td class="text-center">72</td><td>Đỗ Xuân Vinh</td><td>Đại tá, Chủ nhiệm Khoa TTG</td><td class="text-center">2015</td></tr>
+                            <tr><td class="text-center">73</td><td>Trần Khắc Đào</td><td>Đại tá, Phó Giám đốc Học viện</td><td class="text-center">2015</td></tr>
+                            <tr><td class="text-center">74</td><td>Nguyễn Trọng Sỹ</td><td>Đại tá, Q. CN Khoa Chiến dịch</td><td class="text-center">2015</td></tr>
+                            <tr><td class="text-center">75</td><td>Trần Văn Thành</td><td>Đại tá, Hệ trưởng Hệ Quốc tế</td><td class="text-center">2015</td></tr>
+                            <tr><td class="text-center">76</td><td>Nguyễn Hữu Thìn</td><td>Đại tá, Phó Trưởng phòng KHQS</td><td class="text-center">2015</td></tr>
+                            <tr><td class="text-center">77</td><td>Đỗ Anh Tuấn</td><td>Đại tá, Phó Trưởng phòng SĐH</td><td class="text-center">2015</td></tr>
+                            <tr><td class="text-center">78</td><td>Nguyễn Tiến Dũng</td><td>Đại tá, Phó CN Khoa CTĐ, CTCT</td><td class="text-center">2015</td></tr>
+                            <tr><td class="text-center">79</td><td>Hoàng Văn Minh</td><td>Thiếu tướng, Giám đốc Học viện</td><td class="text-center">2016</td></tr>
+                            <tr><td class="text-center">80</td><td>Đậu Văn Nậm</td><td>Thiếu tướng, Phó Chính ủy Học viện</td><td class="text-center">2017</td></tr>
+                            <tr><td class="text-center">81</td><td>Lê Sinh Đồng</td><td>Đại tá, Chủ nhiệm Hậu cần</td><td class="text-center">2017</td></tr>
+                            <tr><td class="text-center">82</td><td>Nguyễn Bá Đàn</td><td>Đại tá, Chủ nhiệm Khoa Thông tin</td><td class="text-center">2017</td></tr>
+                            <tr><td class="text-center">83</td><td>Võ Văn Phú</td><td>Đại tá, Chủ nhiệm Khoa Quân sự chung</td><td class="text-center">2017</td></tr>
+                            <tr><td class="text-center">84</td><td>Lê Minh Đức</td><td>Đại tá, Chủ nhiệm Khoa Quân chủng</td><td class="text-center">2017</td></tr>
+                            <tr><td class="text-center">85</td><td>Phạm Minh Vỹ</td><td>Đại tá, Chủ nhiệm Khoa HC-KT</td><td class="text-center">2017</td></tr>
+                            <tr><td class="text-center">86</td><td>Nguyễn Văn Thùy</td><td>Đại tá, Chủ nhiệm Khoa MLN-TTHCM</td><td class="text-center">2017</td></tr>
+                            <tr><td class="text-center">87</td><td>Nguyễn Công Sơn</td><td>Đại tá, Chủ nhiệm Chính trị</td><td class="text-center">2017</td></tr>
+                            <tr><td class="text-center">88</td><td>Đặng Thế Truyền</td><td>Đại tá, Chủ nhiệm Khoa Chiến thuật</td><td class="text-center">2017</td></tr>
+                            <tr><td class="text-center">89</td><td>Phan Văn Giáp</td><td>Đại tá, Phó Chủ nhiệm Khoa Công binh</td><td class="text-center">2017</td></tr>
+                            <tr><td class="text-center">90</td><td>Nguyễn Trường Sơn</td><td>Đại tá, Phó Chủ nhiệm Khoa MLN-TTHCM</td><td class="text-center">2017</td></tr>
+                            <tr><td class="text-center">91</td><td>Nguyễn Sỹ Họa</td><td>Đại tá, Phó Chủ nhiệm Khoa MLN-TTHCM</td><td class="text-center">2017</td></tr>
+                            <tr><td class="text-center">92</td><td>Nguyễn Văn Hoàn</td><td>Đại tá, Phó Chủ nhiệm Khoa QSC</td><td class="text-center">2017</td></tr>
+                            <tr><td class="text-center">93</td><td>Nguyễn Đình Chung</td><td>Đại tá, Chủ nhiệm Khoa Chiến dịch</td><td class="text-center">2017</td></tr>
+                            <tr><td class="text-center">94</td><td>Nguyễn Ngọc Cả</td><td>Thiếu tướng, Phó Giám đốc Học viện</td><td class="text-center">2017</td></tr>
+                            <tr><td class="text-center">95</td><td>Nhữ Đình Mè</td><td>Đại tá, Trưởng phòng Sau đại học</td><td class="text-center">2021</td></tr>
+                            <tr><td class="text-center">96</td><td>Trần Văn Ngạn</td><td>Đại tá, Trưởng phòng Đào tạo</td><td class="text-center">2021</td></tr>
+                            <tr><td class="text-center">97</td><td>Lê Thanh Bình</td><td>Đại tá, Trưởng phòng Đào tạo</td><td class="text-center">2022</td></tr>
+                            <tr><td class="text-center">98</td><td>Nguyễn Hữu Tôn</td><td>Đại tá, Phó Chủ nhiệm Khoa SPQS</td><td class="text-center">2022</td></tr>
+                            <tr><td class="text-center">99</td><td>Nguyễn Văn Hậu</td><td>Đại tá, Chủ nhiệm Khoa Chiến thuật</td><td class="text-center">2023</td></tr>
+                            <tr><td class="text-center">100</td><td>Dương Văn Thiên</td><td>Đại tá, Phó Trưởng phòng Sau đại học</td><td class="text-center">2023</td></tr>
+                            <tr><td class="text-center">101</td><td>Nguyễn Hùng Chiến</td><td>Đại tá, Chánh Văn phòng</td><td class="text-center">2024</td></tr>
+                            <tr><td class="text-center">102</td><td>Bùi Văn Dũng</td><td>Đại tá, Chủ nhiệm Khoa CH-TM</td><td class="text-center">2024</td></tr>
+                            <tr><td class="text-center">103</td><td>Đinh Viết Hải</td><td>Đại tá, Trưởng phòng TTKHQS</td><td class="text-center">2024</td></tr>
+                            <tr><td class="text-center">104</td><td>Nguyễn Viết Hường</td><td>Đại tá, Phó Chủ nhiệm Khoa CHTM</td><td class="text-center">2024</td></tr>
+                            <tr><td class="text-center">105</td><td>Nguyễn Đức Tuệ</td><td>Đại tá, Trưởng phòng Khoa học quân sự</td><td class="text-center">2025</td></tr>
+                            <tr><td class="text-center">106</td><td>Nguyễn Phi Hùng</td><td>Đại tá, Chủ nhiệm Khoa TT-TCĐT</td><td class="text-center">2025</td></tr>
+                            <tr><td class="text-center">107</td><td>Nguyễn Văn Hùng</td><td>Đại tá, Phó Chủ nhiệm Khoa Pháo binh</td><td class="text-center">2025</td></tr>
+                            <tr><td class="text-center">108</td><td>Nguyễn Văn Luật</td><td>Đại tá, Chủ nhiệm Khoa Công binh</td><td class="text-center">2025</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="mb-4 mt-10 text-justify leading-relaxed">
+                    <strong>B.</strong> Từ khi thành lập đến tháng 12/2025, Học viện Lục quân đã có 02 đồng chí được phong danh hiệu Nhà giáo nhân dân, 22 đồng chí được phong danh hiệu Nhà giáo ưu tú. Đó là các đồng chí sau:
+                </p>
+
+                <h4 class="font-bold text-lg text-army-green mt-6 mb-2 flex items-center"><i class="fas fa-chevron-circle-right text-army-gold text-sm mr-2"></i> 02 Nhà giáo Nhân dân</h4>
+                <p class="text-sm text-gray-600 mb-2 font-sans italic">- danh hiệu cao quý của Nhà nước, ghi nhận những cống đặc biệt xuất sắc, lâu dài đối với sự nghiệp giáo dục - đào tạo quân đội.</p>
+                <div class="overflow-x-auto shadow-sm rounded-lg">
+                    <table>
+                        <thead>
+                            <tr><th class="w-16 text-center">STT</th><th>HỌ VÀ TÊN</th><th>CẤP BẬC, CHỨC VỤ</th><th class="text-center">NĂM CÔNG NHẬN</th><th>GHI CHÚ</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="text-center font-sans">1</td><td><strong>Huỳnh Nghĩ</strong></td><td>Thiếu tướng, Phó Giám đốc HV</td><td class="text-center font-sans">11/1996</td><td class="font-sans text-sm">10/1990 Nhà giáo ưu tú</td></tr>
+                            <tr><td class="text-center font-sans">2</td><td><strong>Nguyễn Đức Quý</strong></td><td>Thiếu tướng, Phó Giám đốc HV</td><td class="text-center font-sans">11/2002</td><td class="font-sans text-sm">11/1994 Nhà giáo ưu tú</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4 class="font-bold text-lg text-army-green mt-8 mb-2 flex items-center"><i class="fas fa-chevron-circle-right text-army-gold text-sm mr-2"></i> 22 Nhà giáo Ưu tú</h4>
+                <p class="text-sm text-gray-600 mb-2 font-sans italic">- những tấm gương tiêu biểu về phẩm chất đạo đức, trình độ chuyên môn, phương pháp sư phạm và tinh thần trách nhiệm trong giảng dạy, đào tạo.</p>
+                <div class="overflow-x-auto shadow-sm max-h-96 border border-[#d1cdbf] rounded-lg">
+                    <table>
+                        <thead>
+                            <tr><th class="w-16 text-center">STT</th><th>HỌ VÀ TÊN</th><th>CẤP BẬC, CHỨC VỤ</th><th class="text-center">NĂM CÔNG NHẬN</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="text-center">1</td><td>Trà Công</td><td>Đại tá, Nguyên Chủ nhiệm Khoa HH</td><td class="text-center">10/1990</td></tr>
+                            <tr><td class="text-center">2</td><td>Lê Đức Nhân</td><td>Đại tá, Hệ trưởng Hệ Đào tạo SĐH</td><td class="text-center">10/1990</td></tr>
+                            <tr><td class="text-center">3</td><td>Hồ Minh</td><td>Đại tá, Chủ nhiệm Khoa CH-TM</td><td class="text-center">11/1992</td></tr>
+                            <tr><td class="text-center">4</td><td>Trần Ngọc Quý</td><td>Đại tá, CN Khoa HC-KT</td><td class="text-center">11/1992</td></tr>
+                            <tr><td class="text-center">5</td><td>Vũ Tiến Luyến</td><td>Đại tá, Chủ nhiệm Khoa Quân sự chung</td><td class="text-center">11/1992</td></tr>
+                            <tr><td class="text-center">6</td><td>Trương Tiến Cường</td><td>Đại tá, Chủ nhiệm Khoa HH</td><td class="text-center">11/1994</td></tr>
+                            <tr><td class="text-center">7</td><td>Nguyễn Công Liêm</td><td>Thượng tá, CNBM, Khoa CT- CD</td><td class="text-center">11/1994</td></tr>
+                            <tr><td class="text-center">8</td><td>Phạm Bá Tường</td><td>Thượng tá, Giáo viên Khoa Chiến thuật</td><td class="text-center">11/1996</td></tr>
+                            <tr><td class="text-center">9</td><td>Phạm Quỳnh</td><td>Đại tá, Chủ nhiệm Khoa NTCD</td><td class="text-center">11/2000</td></tr>
+                            <tr><td class="text-center">10</td><td>Trần Quang Minh</td><td>Đại tá, Chủ nhiệm Khoa PPHL</td><td class="text-center">11/2000</td></tr>
+                            <tr><td class="text-center">11</td><td>Dương Doãn Ngụ</td><td>Đại tá, Chủ nhiệm Khoa Trinh sát</td><td class="text-center">11/2000</td></tr>
+                            <tr><td class="text-center">12</td><td>Nguyễn Quý</td><td>Đại tá, Chủ nhiệm bộ môn Khoa CHTM</td><td class="text-center">11/2000</td></tr>
+                            <tr><td class="text-center">13</td><td>Đàm Minh Tới</td><td>Đại tá, Phó Chủ nhiệm Khoa Chiến dịch</td><td class="text-center">11/2002</td></tr>
+                            <tr><td class="text-center">14</td><td>Phạm Hồng Phi</td><td>Đại tá, Chủ nhiệm Khoa MLN, TTHCM</td><td class="text-center">11/2002</td></tr>
+                            <tr><td class="text-center">15</td><td>Lê Văn Thanh</td><td>Đại tá, Phó Chủ nhiệm Khoa MLN-TTHCM</td><td class="text-center">11/2002</td></tr>
+                            <tr><td class="text-center">16</td><td>Nguyễn Quang Thi</td><td>Đại tá, Trưởng ban Biên tập xuất bản</td><td class="text-center">11/2006</td></tr>
+                            <tr><td class="text-center">17</td><td>Nguyễn Đức Xê</td><td>Trung tướng, Giám đốc HVLQ</td><td class="text-center">11/2010</td></tr>
+                            <tr><td class="text-center">18</td><td>Trần Xuân Bảng</td><td>Thiếu tướng, Chính ủy HVLQ</td><td class="text-center">11/2010</td></tr>
+                            <tr><td class="text-center">19</td><td>Trịnh Văn Noi</td><td>Thiếu tướng, Phó Giám đốc HVLQ</td><td class="text-center">11/2010</td></tr>
+                            <tr><td class="text-center">20</td><td>Phạm Văn Đoan</td><td>Đại tá, Trưởng phòng Thông tin KHQS</td><td class="text-center">11/2010</td></tr>
+                            <tr><td class="text-center">21</td><td>Nguyễn Đình Bình</td><td>Thiếu tướng, Phó Giám đốc HVLQ</td><td class="text-center">11/2015</td></tr>
+                            <tr><td class="text-center">22</td><td>Nguyễn Cảnh Vinh</td><td>Đại tá, Chủ nhiệm Khoa Hóa học</td><td class="text-center">11/2015</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="mb-4 mt-10 text-justify leading-relaxed">
+                    <strong>C.</strong> Trải qua 80 năm xây dựng, phát triển, với những thành tích vẻ vang của mình, Học viện Lục quân đã được Đảng, Nhà nước ta và các nước bạn tặng thưởng nhiều phần thưởng cao quý, đó là:
+                </p>
+                <ul class="space-y-3 mb-8 text-justify leading-relaxed font-sans bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <li class="flex items-start"><i class="fas fa-medal text-army-gold mt-1 mr-3 text-lg"></i><span>Danh hiệu <strong>Đơn vị ANH HÙNG LỰC LƯỢNG VŨ TRANG NHÂN DÂN</strong> (2001)</span></li>
+                    <li class="flex items-start"><i class="fas fa-star text-army-gold mt-1 mr-3 text-lg"></i><span>01 Huân chương Sao vàng (2011)</span></li>
+                    <li class="flex items-start"><i class="fas fa-award text-army-gold mt-1 mr-3 text-lg"></i><span>01 Huân chương Hồ Chí Minh (1985)</span></li>
+                    <li class="flex items-start"><i class="fas fa-award text-army-gold mt-1 mr-3 text-lg"></i><span>02 Huân chương Quân công hạng Nhất (1976; 1984)</span></li>
+                    <li class="flex items-start"><i class="fas fa-award text-army-gold mt-1 mr-3 text-lg"></i><span>01 Huân chương Quân công hạng Nhì (1983)</span></li>
+                    <li class="flex items-start"><i class="fas fa-award text-army-gold mt-1 mr-3 text-lg"></i><span>01 Huân chương Quân công hạng Ba (2016).</span></li>
+                    <li class="flex items-start"><i class="fas fa-shield-alt text-army-gold mt-1 mr-3 text-lg"></i><span>01 Huân chương Bảo vệ Tổ quốc hạng Nhất (2021).</span></li>
+                    <li class="flex items-start"><i class="fas fa-medal text-army-gold mt-1 mr-3 text-lg"></i><span>02 Huân chương Chiến công hạng Nhất (1959; 1962)</span></li>
+                    <li class="flex items-start"><i class="fas fa-globe-asia text-army-gold mt-1 mr-3 text-lg"></i><span>01 Huân chương Tự do hạng Nhất (1977) và 01 Huân chương ÍT-SA-LA hạng Nhì (Nhà nước CHDCND Lào trao tặng).</span></li>
+                    <li class="flex items-start"><i class="fas fa-globe-asia text-army-gold mt-1 mr-3 text-lg"></i><span>01 Huân chương Chiến thắng (2016) do Nhà nước CHDCND Lào trao tặng.</span></li>
+                    <li class="flex items-start"><i class="fas fa-globe-asia text-army-gold mt-1 mr-3 text-lg"></i><span>01 Huân chương Hữu nghị hạng Mô-Ha-Sê-Na do Quốc vương Campuchia trao tặng;</span></li>
+                    <li class="flex items-start"><i class="fas fa-globe-asia text-army-gold mt-1 mr-3 text-lg"></i><span>04 Huân chương Hữu nghị hạng THAPPAKDINH (2010, 2015, 2016, 2018) do Thủ tướng Vương quốc Campuchia trao tặng.</span></li>
+                    <li class="flex items-start"><i class="fas fa-flag text-army-gold mt-1 mr-3 text-lg"></i><span>01 Cờ thi đua của Chính phủ (2014).</span></li>
+                </ul>
+
+                <p class="mb-4 mt-6 text-justify leading-relaxed">
+                    * Để có được những thành tích vẻ vang đó là sự đóng góp to lớn của toàn thể cán bộ, giảng viên, học viên, QNCN, CNVQP, HSQ-BS trong toàn Học viện. Nhiều cơ quan, đơn vị trong Học viện đã được tặng thưởng những phần thưởng cao quý của Đảng và Nhà nước ta, đó là các cơ quan, đơn vị sau:
+                </p>
+                <div class="bg-gray-50 border-l-4 border-army-light p-4 font-sans text-sm">
+                    <ul class="space-y-2 text-justify leading-relaxed">
+                        <li>- Khoa Lý luận cơ bản (Huân chương Chiến công hạng Ba - 1981)</li>
+                        <li>- Phòng Nghiên cứu Khoa học quân sự (Huân chương Chiến công hạng Ba – 1981); Phòng Khoa học Công nghệ và Môi trường (Huân chương Chiến công hạng Ba - 1999)</li>
+                        <li>- Khoa Binh chủng hợp thành (Huân chương Chiến công hạng Nhất - 1983)</li>
+                        <li>- Khoa Khoa học Xã hội (Huân chương Chiến công hạng Nhất - 1983)</li>
+                        <li>- Khoa Thông tin (Huân chương Chiến công hạng Ba - 1983; Huân chương Chiến công hạng Nhì – 1991)</li>
+                        <li>- Khoa Chiến thuật – Chiến dịch (Huân chương Chiến công hạng Nhất - 1991)</li>
+                        <li>- Khoa Pháo binh (Huân chương Chiến công hạng Nhất - 1991)</li>
+                        <li>- Nông Lâm trường 78 (Huân chương Lao động hạng Ba - 1991)</li>
+                        <li>- Phòng Chính trị (Huân chương Chiến công hạng Ba - 2002; Huân chương Lao động hạng Ba - 2005)</li>
+                        <li>- Đoàn an, điều dưỡng 198 (Huân chương Chiến công hạng Ba - 2005; Huân chương Lao động hạng Nhì - 2010)</li>
+                    </ul>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
+                    <figure class="text-center">
+                        <!-- ⚠️ ẢNH 5 -->
+                        <img src="images/trao-huan-chuong-1985.jpg" alt="Trao Huân chương 1985" class="w-full rounded shadow border border-gray-300 bg-white p-2 min-h-[150px]" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23e5e3db\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'14\' text-anchor=\'middle\' fill=\'%23999\'>[images/trao-huan-chuong-1985.jpg]</text></svg>'">
+                        <figcaption class="mt-2 text-sm text-gray-600 font-sans italic">Đại tướng Hoàng Văn Thái, Thứ trưởng Bộ Quốc phòng gắn Huân chương Hồ Chí Minh lên Quân kỳ Quyết thắng của Học viện (1985)</figcaption>
+                    </figure>
+                    <figure class="text-center">
+                        <!-- ⚠️ ẢNH 6 -->
+                        <img src="images/trao-anh-hung-2001.jpg" alt="Trao Anh hùng LLVTND 2001" class="w-full rounded shadow border border-gray-300 bg-white p-2 min-h-[150px]" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23e5e3db\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'14\' text-anchor=\'middle\' fill=\'%23999\'>[images/trao-anh-hung-2001.jpg]</text></svg>'">
+                        <figcaption class="mt-2 text-sm text-gray-600 font-sans italic">Trung tướng Phùng Quang Thanh thay mặt Đảng, Nhà nước gắn Huy hiệu “Anh hùng LLVTND” lên Quân kỳ Quyết thắng của Học viện.</figcaption>
+                    </figure>
+                </div>
+                
+                <figure class="text-center my-8">
+                    <!-- ⚠️ ẢNH 7 -->
+                    <img src="images/trao-huan-chuong-2021.png" alt="Trao Huân chương 2021" class="w-full max-w-2xl mx-auto rounded shadow border border-gray-300 bg-white p-2 min-h-[200px]" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'300\'><rect width=\'100%\' height=\'100%\' fill=\'%23e5e3db\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'18\' text-anchor=\'middle\' fill=\'%23999\'>[images/trao-huan-chuong-2021.png]</text></svg>'">
+                    <figcaption class="mt-2 text-sm text-gray-600 font-sans italic">Trung tướng Ngô Minh Tiến đã trao Huân chương Bảo vệ Tổ quốc hạng Nhất tặng Học viện Lục quân (06/7/2021)</figcaption>
+                </figure>
+            </article>
+
+            <!-- CÂU 5 -->
+            <article id="cau-5" class="dictionary-entry">
+                <h2 class="text-2xl font-bold text-army-red mb-6 uppercase flex items-center">
+                    <span class="bg-army-red text-white w-10 h-10 flex items-center justify-center rounded-full mr-4 text-lg shadow-inner">5</span>
+                    Câu 5: Cảm tưởng, vinh dự và trách nhiệm
+                </h2>
+                
+                <div class="bg-paper-dark p-6 rounded-lg mb-8 italic border-l-4 border-army-gold text-gray-700 shadow-sm relative">
+                    <i class="fas fa-question-circle absolute -top-3 -left-3 text-2xl text-army-gold bg-paper-dark rounded-full"></i>
+                    <strong>Hỏi:</strong> Viết cảm tưởng, vinh dự, tự hào là người cán bộ, giảng viên, học viên, nhân viên, chiến sĩ Học viện Lục quân và trách nhiệm của bản thân trong việc xây dựng và phát huy truyền thống của Học viện (từ 1.500 đến 2000 từ)?
+                </div>
+
+                <p class="drop-cap text-lg leading-relaxed mb-6 text-justify">
+                    Trải qua 80 năm xây dựng, phấn đấu và trưởng thành dưới sự lãnh đạo của Đảng, Nhà nước và Quân đội; sự đóng góp công sức của lớp lớp cán bộ, giảng viên, học viên, QNCN, CNVCQP, HSQ-BS Học viện Lục quân đã xây đắp nên truyền thống tốt đẹp:
+                </p>
+                
+                <div class="text-center text-xl sm:text-2xl font-bold text-army-red italic my-8 px-6 py-8 border-y-4 border-army-gold relative bg-white shadow-sm">
+                    <i class="fas fa-quote-left text-army-gold text-4xl opacity-30 absolute top-2 left-4"></i>
+                    “Kiên định vững vàng; Đoàn kết nhất trí; Chủ động sáng tạo; Khắc phục khó khăn; Hoàn thành nhiệm vụ”.
+                    <i class="fas fa-quote-right text-army-gold text-4xl opacity-30 absolute bottom-2 right-4"></i>
+                </div>
+
+                <p class="mb-4 text-justify leading-relaxed">
+                    80 năm qua, từ Lớp Huấn luyện Bổ túc Quân sự chỉ với sáu mươi học viên, thời gian học tập chỉ hai tháng, cơ sở vật chất vô cùng thiếu thốn nhưng với tinh thần đoàn kết, khắc phục khó khăn, quyết tâm hoàn thành mọi nhiệm vụ mà Đảng, Nhà nước, Quân đội và nhân dân đã tin tưởng giao cho. Biết bao thế hệ cán bộ, giảng viên, học viên, QNCN, CNVCQP, HSQ-CS đã chung tay xây đắp nên Học viện như ngày hôm nay. Đó là cả quá trình lịch sử trải qua hai cuộc kháng chiến thần thánh của dân tộc cũng như sự nghiệp đổi mới, xây dựng chủ nghĩa xã hội và bảo vệ vững chắc Tổ quốc Việt Nam xã hội chủ nghĩa hiện nay; sức người, sức của, mồ hôi và cả xương máu của nhiều đồng chí đã đổ xuống để xây đắp nên truyền thống vẻ vang của Học viện Lục quân anh hùng.
+                </p>
+                <p class="mb-4 text-justify leading-relaxed">
+                    Những ngày đầu thành lập, do yêu cầu của tình hình cách mạng và việc xây dựng lực lượng vũ trang chuẩn bị cho cuộc kháng chiến chống thực dân Pháp xâm lược lần thứ hai mà chúng ta biết không thể tránh khỏi, các lớp bổ túc chỉ diễn ra trong thời gian ngắn, tập trung huấn luyện những nội dung thiết thực nhất đối với người cán bộ quân sự đủ sức hoàn thành nhiệm vụ chỉ huy đơn vị giành thắng lợi trên chiến trường. Những nội dung học tập tại những các lớp bổ túc là những kiến thức rất hữu ích cho những cán bộ sau khi tốt nghiệp để chỉ huy bộ đội giành thắng lợi từ những trận đánh nhỏ lẻ đến những chiến dịch quy mô lớn của Quân đội ta. Qua quá trình học tập tại Học viện, trưởng thành trong lãnh đạo, chỉ huy bộ đội trong chiến đấu nhiều đồng chí đã trở thành tướng lĩnh, cán bộ cao cấp của Quân đội, là những cán bộ chủ chốt của các đơn vị, góp phần to lớn vào thắng lợi của sự nghiệp cách mạng mà đỉnh cao là chiến thắng lịch sử Điện Biên Phủ <em>“lừng lẫy năm châu, chấn động địa cầu”</em> và đại thắng mùa xuân 1975 giải phóng hoàn toàn miền Nam, thống nhất đất nước. Tầm vóc của đại thắng mùa xuân 1975 được so sánh như là <em>“một Bạch Đằng, một Chi Lăng, một Đống Đa của thế kỷ XX”</em>. 
+                </p>
+                <p class="mb-4 text-justify leading-relaxed">
+                    Sau ngày đất nước thống nhất, ngày 14 tháng 10 năm 1975, Bộ Quốc phòng ra Quyết định chuyển Học viện Lục quân từ Thủ đô Hà Nội vào thành phố Đà Lạt, tỉnh Lâm Đồng. Đầu năm 1976 toàn Học viện chuyển vào địa điểm đóng quân mới. Những ngày đầu mới chuyển vào địa điểm đóng quân mới với muôn vàn khó khăn thử thách, cùng với khó khăn chung của đất nước. Tuy nhiên với tinh thần đoàn kết, khắc phục khó khăn của toàn thể cán bộ, giảng viên, học viên, QNCN, CNVCQP, HSQ-CS, Học viện đã hoàn thành nhiệm vụ chính trị trung tâm là giáo dục – đào tạo, nghiên cứu khoa học cũng như các nhiệm vụ được cấp trên giao. Xây dựng đội ngũ cán bộ chủ chốt cho Quân đội ta trong sự nghiệp xây dựng chủ nghĩa xã hội và bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa.
+                </p>
+                <p class="mb-4 text-justify leading-relaxed">
+                    Với những thành tích to lớn đã đạt được Đảng, Nhà nước ta đã tặng thưởng cho Học viện những phần thưởng cao quý, đó là: Danh hiệu “Anh hùng Lực lượng vũ trang nhân dân” (2001); 01 Huân chương Sao vàng (2011); 01 Huân chương Hồ Chí Minh (1985); 02 Huân chương Quân công hạng Nhất (1976, 1984); 01 Huân chương Quân công hạng Nhì (1983); 01 Huân chương Quân công hạng Ba (2016); 01 Huân chương Bảo vệ Tổ quốc hạng Nhất (2021); 02 Huân chương Chiến công hạng Nhất (1959, 1962); 01 Huân chương Ít-Xa-La (Tự do) hạng Nhất (1977); 01 Huân chương Ít-Xa-La (Tự do) hạng Nhì; 01 Huân chương Chiến thắng (2016) do Nhà nước Cộng hòa Dân chủ Nhân dân Lào trao tặng; 01 Huân chương Hữu nghị hạng Mô-Ha-Sê-Na do Quốc vương Campuchia trao tặng; 04 Huân chương Hữu nghị hạng THAPPAKDINH (2010, 2015, 2016, 2018) do Thủ tướng Vương quốc Campuchia trao tặng; 01 Cờ thi đua của Chính phủ (2014); 04 lần được Chủ tịch Hồ Chí Minh đến thăm (lần 1: tháng 10/1946; lần 2: tháng 8/1947; lần 3: tháng 7/1949; lần 4: tháng 3/1953); được Đảng bộ, chính quyền, nhân dân các dân tộc tỉnh Lâm Đồng tặng bức trướng với nội dung: “Đoàn kết sắt son, nghĩa tình trọn vẹn” (1986). Đặc biệt, từ năm 2020 đến 2025, Học viện Lục quân vinh dự 06 năm liên tục được Quân ủy Trung ương, Bộ Quốc phòng tặng Cờ thi đua “Đơn vị xuất sắc trong phong trào thi đua Quyết thắng” của toàn quân; tại Đại hội Thi đua Quyết thắng toàn quân lần thứ XI (năm 2025) được tặng Cờ “Đơn vị xuất sắc tiêu biểu trong phong trào thi đua Quyết thắng toàn quân giai đoạn 2020 - 2025”.
+                </p>
+                <p class="mb-4 text-justify leading-relaxed">
+                    Những phần thưởng đó là sự ghi nhận xứng đáng những thành tích đã giành được trong suốt 80 năm xây dựng, chiến đấu và trưởng thành của Học viện Lục quân Anh hùng.
+                </p>
+                <p class="mb-4 text-justify leading-relaxed">
+                    Trong những năm tới, nhiệm vụ giáo dục – đào tạo, nghiên cứu khoa học của Học viện có những bước phát triển mới cả về nội dung, hình thức theo Nghị quyết Trung ương 8, khóa XI về đổi mới căn bản, toàn diện giáo dục - đào tạo; đáp ứng yêu cầu xây dựng đội ngũ cán bộ cho Quân đội trong tình mới. Những yêu cầu đó đòi hỏi Học viện phải không ngừng xây dựng đội ngũ cán bộ, giảng viên về cả số lượng và chất lượng để hoàn thành tốt mọi nhiệm vụ mà Đảng, Nhà nước Quân đội giao cho.
+                </p>
+                <p class="mb-6 text-justify leading-relaxed">
+                    Thấm nhuần sâu sắc niềm vinh dự và tự hào là người cán bộ, đảng viên được công tác dưới mái trường anh hùng, mỗi cá nhân tự xác định trọng trách lớn lao của mình trong việc tiếp nối, tô thắm thêm truyền thống vẻ vang của Học viện Lục quân bằng những hành động thiết thực, cụ thể:
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10 font-sans">
+                    <div class="bg-white p-5 rounded-lg shadow-md border-t-4 border-army-green hover:-translate-y-1 transition transform">
+                        <i class="fas fa-shield-alt text-3xl text-army-gold mb-3"></i>
+                        <h4 class="font-bold text-army-green mb-2">Hành động 1</h4>
+                        <p class="text-sm text-gray-700 leading-relaxed text-justify">Không ngừng học hỏi, tu dưỡng bản lĩnh chính trị vững vàng, kiên định mục tiêu độc lập dân tộc và chủ nghĩa xã hội; chủ động đấu tranh phản bác các quan điểm sai trái, thù địch, bảo vệ vững chắc nền tảng tư tưởng của Đảng, giữ vững trận địa chính trị, tư tưởng trong môi trường sư phạm quân sự.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-lg shadow-md border-t-4 border-army-green hover:-translate-y-1 transition transform">
+                        <i class="fas fa-lightbulb text-3xl text-army-gold mb-3"></i>
+                        <h4 class="font-bold text-army-green mb-2">Hành động 2</h4>
+                        <p class="text-sm text-gray-700 leading-relaxed text-justify">Phát huy cao độ tinh thần "Chủ động sáng tạo, khắc phục khó khăn", tích cực rèn luyện nâng cao phẩm chất và năng lực chuyên môn, đổi mới tác phong công tác khoa học và ứng dụng mạnh mẽ thành tựu công nghệ; quyết tâm hoàn thành xuất sắc mọi nhiệm vụ trên cương vị, chức trách được giao theo phương châm “Nhà trường gắn liền với đơn vị”, đáp ứng yêu cầu đổi mới căn bản, toàn diện giáo dục - đào tạo và nghiên cứu khoa học quân sự.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-lg shadow-md border-t-4 border-army-green hover:-translate-y-1 transition transform">
+                        <i class="fas fa-balance-scale text-3xl text-army-gold mb-3"></i>
+                        <h4 class="font-bold text-army-green mb-2">Hành động 3</h4>
+                        <p class="text-sm text-gray-700 leading-relaxed text-justify">Nghiêm túc chấp hành kỷ luật Quân đội, pháp luật Nhà nước, tự giác rèn luyện tác phong chính quy, mẫu mực; giữ gìn và tăng cường sự đoàn kết nhất trí trong nội bộ, gắn bó máu thịt với nhân dân, góp phần xây dựng Đảng bộ Học viện trong sạch vững mạnh, Học viện vững mạnh toàn diện “Mẫu mực, tiêu biểu”.</p>
+                    </div>
+                </div>
+
+                <figure class="text-center my-8">
+                    <!-- ⚠️ ẢNH 8 -->
+                    <img src="images/dai-hoi-dang-bo.jpg" alt="Đại hội đại biểu Đảng bộ Học viện lần thứ XIV" class="w-full max-w-3xl mx-auto rounded shadow border border-gray-300 bg-white p-2 min-h-[200px]" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'300\'><rect width=\'100%\' height=\'100%\' fill=\'%23e5e3db\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'18\' text-anchor=\'middle\' fill=\'%23999\'>[images/dai-hoi-dang-bo.jpg]</text></svg>'">
+                    <figcaption class="mt-3 text-sm text-gray-600 font-sans italic"> Đại hội đại biểu Đảng bộ Học viện lần thứ XIV<br>(Nhiệm kỳ 2025 - 2030)</figcaption>
+                </figure>
+
+                <p class="mb-4 text-justify leading-relaxed">
+                    Tự hào với truyền thống 80 năm vẻ vang, mỗi hành động hằng ngày của từng quân nhân phải gắn liền với nhiệm vụ chung của Học viện: tiếp tục xây dựng nhà trường “chính quy, tiên tiến, mẫu mực”, đào tạo ra những thế hệ cán bộ chỉ huy - tham mưu và nhà khoa học quân sự vừa "hồng" vừa "chuyên"; góp phần tích cực cùng toàn quân xây dựng Quân đội nhân dân Việt Nam “cách mạng, chính quy, tinh nhuệ, từng bước hiện đại”, chung tay cùng toàn Đảng, toàn dân bảo vệ vững chắc Tổ quốc và đưa đất nước tự tin vững bước vào kỷ nguyên mới - kỷ nguyên vươn mình của dân tộc Việt Nam.
+                </p>
+                <p class="mb-4 text-justify leading-relaxed">
+                    Hành trình 80 năm xây dựng, chiến đấu và trưởng thành của Học viện Lục quân là một bản anh hùng ca bất tận được viết nên bởi ý chí, niềm tin và sự cống hiến thầm lặng của biết bao thế hệ. Những phần thưởng cao quý, những Cờ thi đua Quyết thắng liên tục trong những năm qua chính là điểm tựa, là bệ phóng vững chắc để Học viện tự tin bước vào giai đoạn cách mạng mới.
+                </p>
+                
+                <div class="bg-gray-100 border-l-4 border-army-red p-6 rounded relative overflow-hidden mt-8 shadow-sm">
+                    <i class="fas fa-pen-nib absolute -right-4 -bottom-4 text-8xl text-gray-200"></i>
+                    <p class="text-justify leading-relaxed font-bold text-army-green relative z-10">
+                        Là thế hệ đi sau được thừa hưởng quả ngọt từ cây đại thụ truyền thống mà cha anh đã dày công vun trồng, mỗi cán bộ, giảng viên, học viên, nhân viên và chiến sĩ hôm nay nguyện biến niềm vinh dự, tự hào thành hành động cách mạng cụ thể. Ý thức rõ trách nhiệm trước lịch sử, toàn thể Học viện quyết tâm giữ vững lời thề thiêng liêng của người quân nhân cách mạng, nỗ lực phấn đấu vượt qua mọi khó khăn, hoàn thành xuất sắc chức trách được giao. Với tất cả trí tuệ, nhiệt huyết và tinh thần trách nhiệm cao nhất, thế hệ hôm nay sẽ chung tay viết tiếp những trang sử hào hùng của Học viện Lục quân Anh hùng, quyết tâm xây dựng Nhà trường ngày càng phát triển, đóng góp xứng đáng vào sự nghiệp xây dựng Quân đội và bảo vệ vững chắc Tổ quốc Việt Nam xã hội chủ nghĩa.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- HỘP THOẠI MÃ QR (MODAL) -->
+    <div id="qr-modal" class="fixed inset-0 z-[100] bg-black bg-opacity-70 flex justify-center items-center hidden backdrop-blur-sm">
+        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-sm w-full mx-4 text-center transform transition-transform scale-95 opacity-0 duration-300" id="qr-modal-content">
+            <h3 class="text-2xl font-bold text-army-green mb-2 font-serif">Chia sẻ tài liệu</h3>
+            <p class="text-sm text-gray-500 mb-6 font-sans">Quét mã QR bên dưới bằng điện thoại để mở webpage.</p>
+            
+            <div class="bg-gray-100 p-4 rounded-lg inline-block mb-6 border border-gray-300 shadow-inner">
+                <img id="qr-image" src="" alt="QR Code" class="w-48 h-48 mx-auto">
+            </div>
+            
+            <button onclick="closeQRModal()" class="w-full bg-army-green hover:bg-army-light text-white font-bold py-2 px-4 rounded transition font-sans shadow">
+                Đóng
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Sidebar Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('mobile-overlay');
+
+        function toggleSidebar() {
+            if (sidebar) sidebar.classList.toggle('-translate-x-full');
+            if (overlay) overlay.classList.toggle('hidden');
+        }
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', toggleSidebar);
+        }
+        
+        if (overlay) {
+            overlay.addEventListener('click', toggleSidebar);
+        }
+
+        // Highlight Active Link on Scroll
+        const sections = document.querySelectorAll('.dictionary-entry');
+        const navLinks = document.querySelectorAll('.sidebar-link');
+        const mainContent = document.getElementById('main-content');
+
+        if (mainContent) {
+            mainContent.addEventListener('scroll', () => {
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (mainContent.scrollTop >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') && link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // Close sidebar on mobile when a link is clicked
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 1024) {
+                    toggleSidebar();
+                }
+            });
+        });
+
+        // --- SEARCH FUNCTIONALITY ---
+        const searchInput = document.getElementById('search-input');
+        const searchStatus = document.getElementById('search-status');
+        const searchControls = document.getElementById('search-controls');
+        const btnPrev = document.getElementById('search-prev');
+        const btnNext = document.getElementById('search-next');
+        
+        let searchMatches = [];
+        let currentMatchIndex = -1;
+
+        // Lưu trữ lại HTML gốc của các phần nội dung
+        const originalContent = new Map();
+        sections.forEach(article => {
+            originalContent.set(article.id, article.innerHTML);
+        });
+
+        let timeout = null;
+        if (searchInput) {
+            searchInput.addEventListener('input', function(e) {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => {
+                    performSearch(e.target.value);
+                }, 300);
+            });
+            
+            // Hỗ trợ phím Enter để lướt qua kết quả
+            searchInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    if (searchMatches.length > 0 && btnNext) {
+                        btnNext.click();
+                    }
+                }
+            });
+        }
+
+        function performSearch(searchTerm) {
+            const query = searchTerm.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); 
+            
+            if (!query) {
+                sections.forEach(article => {
+                    article.innerHTML = originalContent.get(article.id);
+                });
+                if (searchControls) searchControls.classList.add('hidden');
+                searchMatches = [];
+                currentMatchIndex = -1;
+                return;
+            }
+
+            const regex = new RegExp(`(?![^<]*>)(${query})`, 'gi');
+            let totalMatches = 0;
+
+            sections.forEach(article => {
+                let html = originalContent.get(article.id);
+                if (html.match(regex)) {
+                    article.innerHTML = html.replace(regex, '<mark class="bg-yellow-300 text-ink-black rounded px-1 shadow-sm font-bold transition-colors">$1</mark>');
+                } else {
+                    article.innerHTML = html;
+                }
+            });
+
+            searchMatches = Array.from(document.querySelectorAll('mark'));
+            totalMatches = searchMatches.length;
+
+            if (searchControls) searchControls.classList.remove('hidden');
+
+            if (totalMatches > 0) {
+                currentMatchIndex = 0;
+                if (searchControls) {
+                    searchControls.classList.remove('text-army-red');
+                    searchControls.classList.add('text-army-green');
+                }
+                if (btnPrev) {
+                    btnPrev.disabled = false;
+                    btnPrev.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+                if (btnNext) {
+                    btnNext.disabled = false;
+                    btnNext.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+                updateHighlight();
+            } else {
+                if (searchStatus) searchStatus.innerHTML = `<i class="fas fa-exclamation-circle mr-1"></i> Không tìm thấy`;
+                if (searchControls) {
+                    searchControls.classList.remove('text-army-green');
+                    searchControls.classList.add('text-army-red');
+                }
+                if (btnPrev) {
+                    btnPrev.disabled = true;
+                    btnPrev.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+                if (btnNext) {
+                    btnNext.disabled = true;
+                    btnNext.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+            }
+        }
+
+        function updateHighlight() {
+            if (searchMatches.length === 0) return;
+            
+            // Xóa highlight cũ
+            searchMatches.forEach(mark => {
+                mark.classList.replace('bg-orange-400', 'bg-yellow-300');
+                mark.classList.replace('text-white', 'text-ink-black');
+            });
+
+            // Highlight mark hiện tại
+            const activeMark = searchMatches[currentMatchIndex];
+            activeMark.classList.replace('bg-yellow-300', 'bg-orange-400');
+            activeMark.classList.replace('text-ink-black', 'text-white');
+            
+            // Cập nhật text trạng thái
+            if (searchStatus) {
+                searchStatus.innerHTML = `<strong>${currentMatchIndex + 1}</strong> / ${searchMatches.length}`;
+            }
+
+            // Scroll tới phần tử
+            activeMark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        if (btnNext) {
+            btnNext.addEventListener('click', () => {
+                if (searchMatches.length > 0) {
+                    currentMatchIndex = (currentMatchIndex + 1) % searchMatches.length;
+                    updateHighlight();
+                }
+            });
+        }
+
+        if (btnPrev) {
+            btnPrev.addEventListener('click', () => {
+                if (searchMatches.length > 0) {
+                    currentMatchIndex = (currentMatchIndex - 1 + searchMatches.length) % searchMatches.length;
+                    updateHighlight();
+                }
+            });
+        }
+
+        // --- TÍNH NĂNG MÃ QR (QR CODE) ---
+        function openQRModal() {
+            const modal = document.getElementById('qr-modal');
+            const modalContent = document.getElementById('qr-modal-content');
+            const qrImage = document.getElementById('qr-image');
+            
+            const currentUrl = encodeURIComponent(window.location.href);
+            if (qrImage) {
+                qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${currentUrl}&color=2C4C3B`;
+            }
+            
+            if (modal) {
+                modal.classList.remove('hidden');
+            }
+            
+            setTimeout(() => {
+                if (modalContent) {
+                    modalContent.classList.remove('scale-95', 'opacity-0');
+                    modalContent.classList.add('scale-100', 'opacity-100');
+                }
+            }, 10);
+        }
+
+        function closeQRModal() {
+            const modal = document.getElementById('qr-modal');
+            const modalContent = document.getElementById('qr-modal-content');
+            
+            if (modalContent) {
+                modalContent.classList.remove('scale-100', 'opacity-100');
+                modalContent.classList.add('scale-95', 'opacity-0');
+            }
+            
+            setTimeout(() => {
+                if (modal) {
+                    modal.classList.add('hidden');
+                }
+            }, 300);
+        }
+    </script>
+</body>
+</html>
